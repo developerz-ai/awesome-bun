@@ -105,7 +105,7 @@ export function page(
 </div></header>
 <main>
 <h2 id="check">What can you uninstall?</h2>
-<p class="lead">Paste your <code>package.json</code>. It stays in your browser. In a terminal: <code>bunx github:developerz-ai/awesome-bun</code></p>
+<p class="lead">Paste your <code>package.json</code>. It stays in your browser. In a terminal: <code>bunx awesome-bun</code></p>
 <div id="drop"><textarea id="manifest" aria-label="Your package.json" spellcheck="false" placeholder='{ "dependencies": { … } }'></textarea></div>
 <div class="actions"><button id="example" type="button">Try an example</button><button id="open" type="button">Open files</button><input id="files" type="file" accept=".json,application/json" multiple hidden></div>
 <div id="result" aria-live="polite"></div>
