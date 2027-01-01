@@ -34,7 +34,7 @@ Written by the weekly check on 2027-01-01. Do not edit: run `bun run build`.
 | --- | --- | --- | --- |
 | [oRPC](https://github.com/middleapi/orpc) | ✅ runs | 2.0.1 | 2026-12-31 |
 | [tRPC](https://github.com/trpc/trpc) | ✅ runs | 11.37.2 | 2027-01-01 |
-| [GraphQL Yoga](https://github.com/graphql-hive/graphql-yoga) | ✅ runs | 6.2.1 | 2026-12-29 |
+| [GraphQL Yoga](https://github.com/graphql-hive/graphql-yoga) | ✅ runs | 6.2.1 | 2027-01-01 |
 | [Better SSE](https://github.com/MatthewWid/better-sse) | ✅ runs | 0.17.0 | 2026-12-13 |
 | [Eden](https://github.com/elysiajs/eden) | ✅ runs | 1.4.9 | 2026-12-07 |
 | [Elysia OpenAPI](https://github.com/elysiajs/elysia-openapi) | ✅ runs | 1.4.17 | 2026-12-06 |
@@ -131,7 +131,7 @@ Written by the weekly check on 2027-01-01. Do not edit: run `bun run build`.
 
 | Project | On Bun 1.5.0 | Version | Last commit |
 | --- | --- | --- | --- |
-| [Turborepo](https://github.com/vercel/turborepo) | ✅ runs | 2.11.19 | 2026-12-31 |
+| [Turborepo](https://github.com/vercel/turborepo) | ✅ runs | 2.11.19 | 2027-01-01 |
 | [tsdown](https://github.com/rolldown/tsdown) | ✅ runs | 0.23.13 | 2026-12-27 |
 | [Changesets](https://github.com/changesets/changesets) | ✅ runs | 3.2.0 | 2026-12-31 |
 | [bumpp](https://github.com/made-in-common/bumpp) | ✅ runs | 12.3.0 | 2026-11-24 |
@@ -140,7 +140,7 @@ Written by the weekly check on 2027-01-01. Do not edit: run `bun run build`.
 | [bunup](https://github.com/bunup/bunup) | ✅ runs | 0.16.32 | 2026-06-17 |
 | [Knip](https://github.com/webpro-nl/knip) | ✅ runs | 6.59.0 | 2027-01-01 |
 | [Lefthook](https://github.com/evilmartians/lefthook) | ✅ runs | 2.3.3 | 2026-12-28 |
-| [moon](https://github.com/titon/moon) | ✅ runs | 2.6.10 | 2026-12-31 |
+| [moon](https://github.com/titon/moon) | ✅ runs | 2.6.10 | 2027-01-01 |
 | [ni](https://github.com/made-in-common/ni) | ✅ runs | 30.7.0 | 2026-12-21 |
 | [publint](https://github.com/publint/publint) | ✅ runs | 0.3.25 | 2026-10-01 |
 | [Syncpack](https://github.com/JamieMason/syncpack) | ✅ runs | 15.6.0 | 2027-01-01 |
