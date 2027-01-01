@@ -12,18 +12,16 @@
 
 > [Bun](https://bun.com) is a JavaScript and TypeScript runtime with a package manager, bundler, test runner, linter, formatter and compiler built in.
 
-135 projects · 108 packages tested on Bun 1.5.0 · last check 2027-01-01
+135 projects · 108 packages tested on Bun 1.5.0 · last check 2027-01-01 · [website](https://developerz-ai.github.io/awesome-bun/)
 
-**Kept alive by [developerz.ai](https://developerz.ai), our AI engineers that plan, write, review and ship code.** They test every package here and answer every pull request. Want them on your repo? [Take a look](https://developerz.ai).
-
-**Want Rails for TypeScript?** We also make [Ultimate](https://github.com/developerz-ai/ultimate): jobs, realtime, auth, mail, storage and admin in the box, on Bun. `bunx create-ultimate myapp`
+<sub>Kept by [developerz.ai](https://developerz.ai). [Who we are and how it stays alive](#who-keeps-this).</sub>
 
 ## What can you uninstall?
 
-Run this in any project. It reads your `package.json`, changes nothing and sends nothing.
+Run this in any project. It reads your `package.json`, changes nothing and sends nothing. Or paste the file [on the website](https://developerz-ai.github.io/awesome-bun/#check).
 
 ```sh
-bunx awesome-bun
+bunx github:developerz-ai/awesome-bun
 ```
 
 ```text
@@ -41,23 +39,23 @@ Bun can replace 5 of your 7 packages.
 
 ## Bun already does that
 
-Look here before you install something.
+Look here before you install something. The links in the first column show the code before and after.
 
 | You need to | You install | Bun has | Since | Good to know |
 | --- | --- | --- | --- | --- |
-| Lint | `eslint`, `oxlint`, `typescript-eslint` | [`bun lint`](https://bun.com/docs/lint) | 1.5 | Reads your ESLint config. `bun lint --doctor` says which packages can go; some plugins still need ESLint. |
-| Format | `prettier`, `oxfmt`, `prettier-plugin-svelte` | [`bun fmt`](https://bun.com/docs/format) | 1.4.4 | Reads your Prettier config. |
+| [Lint](https://developerz-ai.github.io/awesome-bun/replace/lint/) | `eslint`, `oxlint`, `typescript-eslint` | [`bun lint`](https://bun.com/docs/lint) | 1.5 | Reads your ESLint config. `bun lint --doctor` says which packages can go; some plugins still need ESLint. |
+| [Format](https://developerz-ai.github.io/awesome-bun/replace/fmt/) | `prettier`, `oxfmt`, `prettier-plugin-svelte` | [`bun fmt`](https://bun.com/docs/format) | 1.4.4 | Reads your Prettier config. |
 | Check types | `tsc --noEmit` | [`bun check`](https://bun.com/docs/runtime/check) | 1.4.3 | Your editor still uses the `typescript` package. |
-| Test | `vitest`, `jest`, `ts-jest` | [`bun test`](https://bun.com/docs/test) | 1.0 | Runs files written for Vitest since 1.5. Vitest's browser mode is not in Bun. |
-| Run TypeScript | `tsx`, `ts-node`, `ts-node-dev` | [`bun --watch app.ts`](https://bun.com/docs/runtime/watch-mode) | 1.0 |  |
-| Load .env | `dotenv`, `dotenv-cli`, `dotenv-expand` | [built in](https://bun.com/docs/runtime/environment-variables) | 1.0 |  |
-| Ship one file | `pkg`, `@yao-pkg/pkg`, `nexe` | [`bun compile`](https://bun.com/docs/bundler) | 1.5 | Real machine code. The program does not read `.env` on its own. |
-| Postgres | `pg`, `postgres` | [`Bun.sql`](https://bun.com/docs/runtime/sql) | 1.2 | Check that your ORM has a `Bun.sql` driver; Drizzle has. |
-| SQLite | `better-sqlite3`, `sqlite3`, `sqlite` | [`bun:sqlite`](https://bun.com/docs/runtime/sqlite) | 1.0 |  |
-| Redis | `ioredis`, `redis` | [`Bun.redis`](https://bun.com/docs/runtime/redis) | 1.3 | No Cluster or Sentinel. BullMQ and others bring their own client. |
-| S3 files | `@aws-sdk/client-s3`, `@aws-sdk/s3-request-presigner`, `@aws-sdk/lib-storage` | [`Bun.s3`](https://bun.com/docs/runtime/s3) | 1.2 | Reads, writes, lists and presigns. Bucket settings still need the SDK. |
-| Hash passwords | `bcrypt`, `bcryptjs`, `argon2` | [`Bun.password`](https://bun.com/docs/runtime/hashing) | 1.0 | Checks your old bcrypt and argon2 hashes too. |
-| Shell commands | `execa`, `zx`, `shelljs` | [`Bun.$`](https://bun.com/docs/runtime/shell) | 1.1 |  |
+| [Test](https://developerz-ai.github.io/awesome-bun/replace/test/) | `vitest`, `jest`, `ts-jest` | [`bun test`](https://bun.com/docs/test) | 1.0 | Runs files written for Vitest since 1.5. Vitest's browser mode is not in Bun. |
+| [Run TypeScript](https://developerz-ai.github.io/awesome-bun/replace/run/) | `tsx`, `ts-node`, `ts-node-dev` | [`bun --watch app.ts`](https://bun.com/docs/runtime/watch-mode) | 1.0 |  |
+| [Load .env](https://developerz-ai.github.io/awesome-bun/replace/dotenv/) | `dotenv`, `dotenv-cli`, `dotenv-expand` | [built in](https://bun.com/docs/runtime/environment-variables) | 1.0 |  |
+| [Ship one file](https://developerz-ai.github.io/awesome-bun/replace/compile/) | `pkg`, `@yao-pkg/pkg`, `nexe` | [`bun compile`](https://bun.com/docs/bundler) | 1.5 | Real machine code. The program does not read `.env` on its own. |
+| [Postgres](https://developerz-ai.github.io/awesome-bun/replace/postgres/) | `pg`, `postgres` | [`Bun.sql`](https://bun.com/docs/runtime/sql) | 1.2 | Check that your ORM has a `Bun.sql` driver; Drizzle has. |
+| [SQLite](https://developerz-ai.github.io/awesome-bun/replace/sqlite/) | `better-sqlite3`, `sqlite3`, `sqlite` | [`bun:sqlite`](https://bun.com/docs/runtime/sqlite) | 1.0 |  |
+| [Redis](https://developerz-ai.github.io/awesome-bun/replace/redis/) | `ioredis`, `redis` | [`Bun.redis`](https://bun.com/docs/runtime/redis) | 1.3 | No Cluster or Sentinel. BullMQ and others bring their own client. |
+| [S3 files](https://developerz-ai.github.io/awesome-bun/replace/s3/) | `@aws-sdk/client-s3`, `@aws-sdk/s3-request-presigner`, `@aws-sdk/lib-storage` | [`Bun.s3`](https://bun.com/docs/runtime/s3) | 1.2 | Reads, writes, lists and presigns. Bucket settings still need the SDK. |
+| [Hash passwords](https://developerz-ai.github.io/awesome-bun/replace/password/) | `bcrypt`, `bcryptjs`, `argon2` | [`Bun.password`](https://bun.com/docs/runtime/hashing) | 1.0 | Checks your old bcrypt and argon2 hashes too. |
+| [Shell commands](https://developerz-ai.github.io/awesome-bun/replace/shell/) | `execa`, `zx`, `shelljs` | [`Bun.$`](https://bun.com/docs/runtime/shell) | 1.1 |  |
 
 <details>
 <summary><b>31 more</b>: Lint and format in one, MySQL, WebSocket server, Bundle, Type files for a library, Run scripts together, Check staged files, Patch a package, Cron, Resize images, Headless browser, Markdown, YAML, TOML, JSON5 and JSONC, JSON Lines, XML, Tar and zip, Compare text, Find files, Terminal text, Pseudo-terminal, UUIDs, HTTP requests, Cookies, CSRF tokens, System keychain, Deep equality, Escape HTML, Find a program, Match paths</summary>
@@ -66,27 +64,27 @@ Look here before you install something.
 | --- | --- | --- | --- | --- |
 | Lint and format in one | `@biomejs/biome` | [`bun lint`, `bun fmt`](https://bun.com/docs/lint) | 1.5 | Bun reads ESLint, oxlint, Prettier and oxfmt settings. Move your Biome rules by hand. |
 | MySQL | `mysql2`, `mysql`, `mariadb` | [`Bun.SQL`](https://bun.com/docs/runtime/sql) | 1.3 | Check that your ORM has a `Bun.SQL` driver. |
-| WebSocket server | `ws` | [`Bun.serve`](https://bun.com/docs/runtime/http/websockets) | 1.0 | `ws` also works on Bun without changes. |
+| [WebSocket server](https://developerz-ai.github.io/awesome-bun/replace/websocket/) | `ws` | [`Bun.serve`](https://bun.com/docs/runtime/http/websockets) | 1.0 | `ws` also works on Bun without changes. |
 | Bundle | `esbuild`, `webpack`, `webpack-cli` | [`bun build`](https://bun.com/docs/bundler) | 1.0 | Keep Vite or webpack when a framework or plugin needs it. |
 | Type files for a library | `rollup-plugin-dts`, `bun-plugin-dts`, `dts-bundle-generator` | [`bun build --dts`](https://bun.com/docs/bundler) | 1.5 |  |
-| Run scripts together | `concurrently`, `npm-run-all`, `npm-run-all2` | [`bun run --parallel`](https://bun.com/docs/runtime) | 1.4 |  |
+| [Run scripts together](https://developerz-ai.github.io/awesome-bun/replace/parallel/) | `concurrently`, `npm-run-all`, `npm-run-all2` | [`bun run --parallel`](https://bun.com/docs/runtime) | 1.4 |  |
 | Check staged files | `lint-staged`, `pretty-quick` | [`bun fmt --staged`](https://bun.com/docs/format) | 1.5 | `bun lint --staged` too. Keep lint-staged for other commands. |
 | Patch a package | `patch-package`, `postinstall-postinstall` | [`bun patch`](https://bun.com/docs/pm/cli/patch) | 1.2 |  |
-| Cron | `node-cron`, `cron`, `croner` | [`Bun.cron`](https://bun.com/docs/runtime/cron) | 1.4 |  |
-| Resize images | `sharp`, `jimp` | [`Bun.Image`](https://bun.com/docs/runtime/image) | 1.4 | No AVIF or HEIC on Linux. |
-| Headless browser | `puppeteer`, `puppeteer-core` | [`Bun.WebView`](https://bun.com/docs/runtime/webview) | 1.4 | Still experimental. |
+| [Cron](https://developerz-ai.github.io/awesome-bun/replace/cron/) | `node-cron`, `cron`, `croner` | [`Bun.cron`](https://bun.com/docs/runtime/cron) | 1.4 |  |
+| [Resize images](https://developerz-ai.github.io/awesome-bun/replace/image/) | `sharp`, `jimp` | [`Bun.Image`](https://bun.com/docs/runtime/image) | 1.4 | No AVIF or HEIC on Linux. |
+| Headless browser | `puppeteer`, `puppeteer-core` | [`Bun.WebView`](https://bun.com/docs/runtime/webview) | 1.4 | Experimental. Uses the Chrome you have open when its remote debugging is on; `url: false` always starts its own. |
 | Markdown | `marked`, `markdown-it`, `showdown` | [`Bun.markdown`](https://bun.com/docs/runtime/markdown) | 1.4 |  |
-| YAML | `js-yaml`, `yaml` | [`Bun.YAML`](https://bun.com/docs/runtime/yaml) | 1.3 | Keep `yaml` when you edit a file and must keep its comments. |
+| [YAML](https://developerz-ai.github.io/awesome-bun/replace/yaml/) | `js-yaml`, `yaml` | [`Bun.YAML`](https://bun.com/docs/runtime/yaml) | 1.3 | Keep `yaml` when you edit a file and must keep its comments. |
 | TOML | `@iarna/toml`, `smol-toml`, `toml` | [`Bun.TOML`](https://bun.com/docs/runtime/toml) | 1.0 | Writing TOML came with 1.4. |
 | JSON5 and JSONC | `json5`, `jsonc-parser`, `strip-json-comments` | [`Bun.JSON5`, `Bun.JSONC`](https://bun.com/docs/runtime/json5) | 1.4 |  |
 | JSON Lines | `ndjson`, `split2`, `jsonlines` | [`Bun.JSONL`](https://bun.com/docs/runtime/jsonl) | 1.4 |  |
 | XML | `fast-xml-parser`, `xml2js`, `xml-js` | [`Bun.XML`](https://bun.com/docs/runtime/xml) | 1.4 |  |
 | Tar and zip | `tar`, `tar-stream`, `archiver` | [`Bun.Archive`](https://bun.com/docs/runtime/archive) | 1.4 | Zip came with 1.5. |
-| Compare text | `diff` | [`Bun.diff`](https://bun.com/docs/runtime/diff) | 1.5 | Same result shape as the `diff` package. |
-| Find files | `glob`, `fast-glob`, `globby` | [`Bun.Glob`](https://bun.com/docs/runtime/glob) | 1.1 |  |
+| [Compare text](https://developerz-ai.github.io/awesome-bun/replace/diff/) | `diff` | [`Bun.diff`](https://bun.com/docs/runtime/diff) | 1.5 | Same result shape as the `diff` package. |
+| [Find files](https://developerz-ai.github.io/awesome-bun/replace/glob/) | `glob`, `fast-glob`, `globby` | [`Bun.Glob`](https://bun.com/docs/runtime/glob) | 1.1 |  |
 | Terminal text | `string-width`, `strip-ansi`, `wrap-ansi` | [`Bun.stringWidth`, `Bun.stripANSI`](https://bun.com/docs/runtime/utils) | 1.3 |  |
 | Pseudo-terminal | `node-pty`, `@lydell/node-pty` | [`Bun.Terminal`](https://bun.com/docs/runtime/child-process) | 1.4 |  |
-| UUIDs | `uuid`, `uuidv7` | [`crypto.randomUUID`, `Bun.randomUUIDv7`](https://bun.com/docs/runtime/utils) | 1.2 |  |
+| [UUIDs](https://developerz-ai.github.io/awesome-bun/replace/uuid/) | `uuid`, `uuidv7` | [`crypto.randomUUID`, `Bun.randomUUIDv7`](https://bun.com/docs/runtime/utils) | 1.2 |  |
 | HTTP requests | `node-fetch`, `cross-fetch`, `isomorphic-fetch` | [`fetch`](https://bun.com/docs/runtime/networking/fetch) | 1.0 |  |
 | Cookies | `cookie`, `cookie-parser` | [`Bun.CookieMap`](https://bun.com/docs/runtime/cookies) | 1.3 |  |
 | CSRF tokens | `csurf`, `csrf`, `csrf-csrf` | [`Bun.CSRF`](https://bun.com/docs/runtime/csrf) | 1.3 |  |
@@ -403,9 +401,21 @@ Look here before you install something.
 Before you add a dependency to this Bun project, read
 https://raw.githubusercontent.com/developerz-ai/awesome-bun/main/llms.txt
 If Bun has it built in, use that. If not, prefer a package from the list.
-Then run `bunx awesome-bun` and tell me what we can uninstall. Change nothing yet.
+Then run `bunx github:developerz-ai/awesome-bun` and tell me what we can uninstall. Change nothing yet.
 ```
 
 ## Contributing
 
 Something missing, wrong or broken? [Open an issue or a pull request](CONTRIBUTING.md). New and small projects are welcome: stars do not count, the test does.
+
+## Who Keeps This
+
+Lists like this die when their people run out of time. This one is kept by [developerz.ai](https://developerz.ai): AI engineers that plan, write, review and ship code.
+
+- **Every week** a job installs and runs every package on the newest Bun, looks for projects that went quiet, and rebuilds these pages. [See the results](STATUS.md).
+- **Every pull request** is tested, reviewed and answered within 7 days. A person decides what gets in.
+- **The rules are public:** what the AI may do here is in [`.dz/`](.dz), and why it is built this way in [`docs/`](docs/README.md).
+
+Want this for your own repository? [Take a look](https://developerz.ai).
+
+We also make [Ultimate](https://github.com/developerz-ai/ultimate), Rails' philosophy for TypeScript: jobs, realtime, auth, mail, storage and admin in the box, on Bun. Try it with `bunx create-ultimate myapp`.

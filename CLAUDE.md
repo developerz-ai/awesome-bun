@@ -1,6 +1,6 @@
 # awesome-bun
 
-A list of tools for Bun, each package tested on the newest Bun, plus `bunx awesome-bun`, which says what Bun can replace in a project. Public repository: every file is read by strangers.
+A list of tools for Bun, each package tested on the newest Bun, plus `bunx github:developerz-ai/awesome-bun`, which says what Bun can replace in a project. Public repository: every file is read by strangers.
 
 ## Commands
 
@@ -13,6 +13,7 @@ A list of tools for Bun, each package tested on the newest Bun, plus `bunx aweso
 | `bun run probe <package> …` | tests packages in Docker. No name: all. `--shard 1/4` for a part |
 | `bun run health` | last commit and archived state of every project, through `gh` |
 | `bun run record` | puts `results/` into `data/status.json` |
+| `bun run site` | builds the website into `dist/`. `bun dist/index.html` shows it |
 | `bun src/cli.ts [folder]` | the CLI, from source |
 
 ## Where things are
@@ -22,9 +23,11 @@ A list of tools for Bun, each package tested on the newest Bun, plus `bunx aweso
 | `data/<section>.yml` | the list. **The only place to edit an entry** |
 | `data/sections.yml` | the order of the sections |
 | `data/replaces.yml` | what Bun has built in |
+| `data/examples.yml` | before and after, for the pages "Replace X with Bun" |
 | `data/status.json` | results of the weekly check. Written by `record`, never by hand |
 | `probes/<package>.mjs` | a test for one package; `@a/b` is `a__b.mjs`. No file: it is imported |
 | `docs/readme.template.md` | the words around the list |
+| `site/` | the website: styles and the script in the browser. `scripts/site.ts` writes the page |
 | `src/` | the CLI and what it shares with the scripts; this and `data/` go to npm |
 | `docs/` | [the map](docs/README.md). Read `decisions.md` before you change how something works |
 | `.dz/` | what the maintainer bot may do here, and its schedule |

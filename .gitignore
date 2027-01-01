@@ -1,5 +1,6 @@
 node_modules
 results
+dist
 .env
 .env.*
 !.env.example

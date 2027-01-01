@@ -5,7 +5,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 case "${1:-}" in
   "") ;;
-  --fix) bun fmt src scripts test probes && bun lint --fix src scripts test probes && bun run build || exit 1 ;;
+  --fix) bun fmt src scripts test probes site && bun lint --fix src scripts test probes site && bun run build || exit 1 ;;
   *) echo "usage: bin/check [--fix]" >&2; exit 2 ;;
 esac
 
@@ -14,12 +14,14 @@ trap 'rm -rf "$log"' EXIT
 failed=0
 declare -A pids=()
 step() { local name=$1; shift; "$@" >"$log/$name" 2>&1 & pids[$name]=$!; }
-step format bun fmt --check src scripts test probes
-step lint bun lint src scripts test probes
+step format bun fmt --check src scripts test probes site
+step lint bun lint src scripts test probes site
 step types bun check
+step browser bun check -p site
 step tests bun test
 step pages bun scripts/build.ts --check
-for name in format lint types tests pages; do
+step site bun scripts/site.ts
+for name in format lint types browser tests pages site; do
   if wait "${pids[$name]}"; then echo "ok    $name"; else echo "FAIL  $name"; cat "$log/$name"; failed=1; fi
 done
 exit "$failed"

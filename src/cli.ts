@@ -8,12 +8,13 @@ import {
   loadSections,
   loadStatus,
 } from "./data.ts";
-import { type Manifest, readProject, type Report, scan } from "./scan.ts";
+import { readProject } from "./project.ts";
+import { type Manifest, type Report, scan } from "./scan.ts";
 
 const HELP = `awesome-bun: what Bun can replace in your project, and good packages for the rest
 
-  bunx awesome-bun [folder]       read package.json and say what you can uninstall
-  bunx awesome-bun find <words>   search the list
+  awesome-bun [folder]            read package.json and say what you can uninstall
+  awesome-bun find <words>        search the list
   --json                          the same as JSON
   --help                          this text
 
@@ -115,7 +116,7 @@ async function find(words: string[], json: boolean): Promise<number> {
     );
   else if (hits.length === 0)
     console.log(
-      `Nothing found for "${words.join(" ")}". Try one word, such as: bunx awesome-bun find auth`,
+      `Nothing found for "${words.join(" ")}". Try one word, such as: find auth`,
     );
   else {
     for (const { section, entry } of hits) {
@@ -152,7 +153,7 @@ async function main(argv: string[]): Promise<number> {
   const [first, ...rest] = argv.filter((a) => !a.startsWith("-"));
   if (first === "find") {
     if (rest.length > 0) return find(rest, json);
-    console.error("Say what you look for: bunx awesome-bun find auth");
+    console.error("Say what you look for, such as: find auth");
     return 2;
   }
   const path = resolve(
@@ -162,7 +163,7 @@ async function main(argv: string[]): Promise<number> {
   const file = Bun.file(path);
   if (!(await file.exists())) {
     console.error(
-      `No package.json at ${path}\nRun it in a project, or name the folder: bunx awesome-bun ./my-app`,
+      `No package.json at ${path}\nRun it in a project, or name the folder, such as: ./my-app`,
     );
     return 2;
   }

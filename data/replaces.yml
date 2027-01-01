@@ -25,7 +25,7 @@
 - { id: patch, need: Patch a package, packages: [patch-package, postinstall-postinstall], bun: "bun patch", since: "1.2.0", docs: pm/cli/patch, effort: swap }
 - { id: cron, need: Cron, packages: [node-cron, cron, croner, node-schedule, "@types/node-cron"], bun: "Bun.cron", since: "1.4.0", docs: runtime/cron, effort: swap }
 - { id: image, need: Resize images, packages: [sharp, jimp], bun: "Bun.Image", since: "1.4.0", docs: runtime/image, effort: maybe, note: "No AVIF or HEIC on Linux." }
-- { id: webview, need: Headless browser, packages: [puppeteer, puppeteer-core], bun: "Bun.WebView", since: "1.4.0", docs: runtime/webview, effort: maybe, note: "Still experimental." }
+- { id: webview, need: Headless browser, packages: [puppeteer, puppeteer-core], bun: "Bun.WebView", since: "1.4.0", docs: runtime/webview, effort: maybe, note: "Experimental. Uses the Chrome you have open when its remote debugging is on; `url: false` always starts its own." }
 - { id: markdown, need: Markdown, packages: [marked, markdown-it, showdown, "@types/markdown-it"], bun: "Bun.markdown", since: "1.4.0", docs: runtime/markdown, effort: swap }
 - { id: yaml, need: YAML, packages: [js-yaml, yaml, "@types/js-yaml"], bun: "Bun.YAML", since: "1.3.0", docs: runtime/yaml, effort: swap, note: "Keep `yaml` when you edit a file and must keep its comments." }
 - { id: toml, need: TOML, packages: ["@iarna/toml", smol-toml, toml], bun: "Bun.TOML", since: "1.0.0", docs: runtime/toml, effort: swap, note: "Writing TOML came with 1.4." }

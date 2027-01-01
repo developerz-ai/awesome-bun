@@ -48,6 +48,15 @@ export interface Replacement {
   top?: boolean;
 }
 
+/** Before and after, for the page "Replace X with Bun". */
+export interface Example {
+  title: string;
+  lang: "ts" | "sh";
+  before: string;
+  after: string;
+  steps: string[];
+}
+
 export interface Result {
   /** `ok`: installed and ran. `fail`: installed, did not run. `install`: did not install. */
   test?: "ok" | "fail" | "install";
@@ -86,6 +95,10 @@ export async function loadSections(): Promise<Section[]> {
 
 export const loadReplacements = (): Promise<Replacement[]> =>
   yaml("replaces.yml");
+
+/** By the id of the replacement. */
+export const loadExamples = (): Promise<Record<string, Example>> =>
+  yaml("examples.yml");
 
 export async function loadStatus(): Promise<Status> {
   const file = Bun.file(join(DATA, "status.json"));
