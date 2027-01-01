@@ -1,5 +1,5 @@
 - { name: Better Auth, repo: better-auth/better-auth, npm: better-auth, pick: true, what: "Sign-in, sessions, two-factor and organizations in your own database; takes `bun:sqlite` directly.", when: "you want full accounts without a hosted service" }
 - { name: jose, repo: panva/jose, npm: jose, pick: true, what: "Sign, verify and encrypt JWTs, with no dependencies.", when: "you only need tokens" }
 - { name: OAuth4WebAPI, repo: panva/oauth4webapi, npm: oauth4webapi, what: "Low-level OAuth 2 and OpenID Connect client." }
-- { name: OpenAuth, repo: anomalyco/openauth, npm: "@openauthjs/openauth", what: "Your own OAuth server, shared by all your apps." }
+- { name: OpenAuth, repo: anomalyco/openauth, npm: "@openauthjs/openauth", what: "Your own OAuth server, shared by all your apps. In beta." }
 - { name: OTPAuth, repo: hectorm/otpauth, npm: otpauth, what: "Codes for authenticator apps." }

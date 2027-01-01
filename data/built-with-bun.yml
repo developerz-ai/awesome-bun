@@ -1,11 +1,11 @@
 - { name: Claude Code, repo: anthropics/claude-code, pick: true, what: "Anthropic's coding agent, compiled to one file with `bun compile`." }
 - { name: OpenCode, repo: anomalyco/opencode, pick: true, what: "Open source coding agent for the terminal." }
 - { name: ConvertX, repo: C4illin/ConvertX, pick: true, what: "Converts files between more than 1,000 formats on your own server." }
-- { name: Epicenter, repo: EpicenterHQ/epicenter, what: "Local-first personal apps that keep your data on your computer." }
+- { name: Epicenter, repo: EpicenterHQ/epicenter, what: "Personal apps in TypeScript that keep code and data in one Git repository. Developer preview." }
 - { name: Hivekeep, repo: MarlBurroW/hivekeep, what: "A team of personal AI agents on your own server." }
 - { name: I Don't Have Spotify, repo: sjdonado/idonthavespotify, what: "Turns a music link into the same song on other services." }
 - { name: Keeper.sh, repo: ridafkih/keeper.sh, what: "Keeps several calendars in sync." }
 - { name: oh-my-pi, repo: can1357/oh-my-pi, what: "Coding agent with IDE features wired in." }
-- { name: Sharkord, repo: Sharkord/sharkord, what: "Chat server with voice and video for small groups." }
+- { name: Sharkord, repo: Sharkord/sharkord, what: "Chat server with voice, video and screen sharing for small groups. In alpha." }
 - { name: SliDesk, repo: slidesk/slidesk, what: "Presentations from Markdown files." }
 - { name: ts23d, repo: developerz-ai/ts23d, npm: "@developerz.ai/ts23d", ours: true, what: "Writes game-ready 3D models from TypeScript; it made the bun at the top of this page." }

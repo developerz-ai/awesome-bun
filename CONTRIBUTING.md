@@ -21,7 +21,7 @@ No Bun or Docker at hand? Open the pull request with step 2 only, or an issue. C
 | `repo` or `url` | `owner/name` on GitHub, or a link when there is no repository |
 | `npm` | the package CI tests; leave it out for an app or a service |
 | `add` | other packages the test needs, such as `[react]` |
-| `what` | one sentence, 170 characters at most, no praise |
+| `what` | what it does, 170 characters at most, no praise. Say when it is alpha, beta or experimental |
 | `note` | something to know first, such as a version that does not work |
 | `pick`, `when` | ours to set: what we would choose, and for whom |
 

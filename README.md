@@ -120,20 +120,20 @@ Look here before you install something.
 <summary><b>15 more</b>: Akan.js, BareJS, Brisa, Bunway, BurgerAPI, Carno.js, Express, Fastify, H3, Milkio, Nifra, Nitro, PrinceJS, Routup, Stacks</summary>
 
 - [Akan.js](https://github.com/akan-team/akanjs) - One TypeScript codebase for web, mobile and desktop apps with their server. ✅
-- [BareJS](https://github.com/xarhang/bareJS) - Small HTTP framework that compiles its routes ahead of time. ✅
-- [Brisa](https://github.com/brisa-build/brisa) - Web components and server components with very little client code. ✅
+- [BareJS](https://github.com/xarhang/bareJS) - Web framework with validation, typed calls and WebSockets included; also runs on Node.js and Deno. ✅
+- [Brisa](https://github.com/brisa-build/brisa) - Server components and web components with very little client code. Experimental until 1.0. ✅
 - [Bunway](https://github.com/JointOps/bunway) - The Express API on top of `Bun.serve`, for moving an Express app step by step. ✅
 - [BurgerAPI](https://github.com/Isfhan/burger-api) - File-based API routes with validation and OpenAPI docs. ✅
-- [Carno.js](https://github.com/carnojs/carno.js) - Object-oriented framework with decorators and dependency injection. ✅
+- [Carno.js](https://github.com/carnojs/carno.js) - Structure like NestJS for Bun: decorators, dependency injection, and packages for data and queues. ✅
 - [Express](https://github.com/expressjs/express) - The classic; runs on Bun unchanged, which makes it the easiest way to try Bun on an old app. ✅
 - [Fastify](https://github.com/fastify/fastify) - Plugin-based server with schema validation; runs on Bun unchanged. ✅
 - [H3](https://github.com/h3js/h3) - Tiny HTTP layer under Nitro and Nuxt, also good alone. ✅
-- [Milkio](https://github.com/akirarika/milkio) - Typed calls between frontend and backend without generated code. ✅
-- [Nifra](https://github.com/nifrajs/nifra) - Full-stack framework with a typed client and no code generation. ✅
+- [Milkio](https://github.com/akirarika/milkio) - Typed calls between frontend and backend without generated code. Its authors advise against production use before 1.0. ✅
+- [Nifra](https://github.com/nifrajs/nifra) - Typed APIs and server rendering for five UI libraries; the client follows from the route. ✅
 - [Nitro](https://github.com/nitrojs/nitro) - Server toolkit with a Bun preset and one build for many hosts. ✅
 - [PrinceJS](https://github.com/MatthewTheCoder1218/princejs) - Very small backend framework for Bun. ✅
 - [Routup](https://github.com/routup/routup) - Small routing framework that does not depend on a runtime. ✅
-- [Stacks](https://github.com/stacksjs/stacks) - Laravel-inspired framework for apps, APIs and libraries. ✅
+- [Stacks](https://github.com/stacksjs/stacks) - All-in-one toolkit for frontends, backends and cloud deploys. Expect breaking changes before 1.0. ✅
 
 </details>
 
@@ -185,7 +185,7 @@ Look here before you install something.
 <summary><b>3 more</b>: OAuth4WebAPI, OpenAuth, OTPAuth</summary>
 
 - [OAuth4WebAPI](https://github.com/panva/oauth4webapi) - Low-level OAuth 2 and OpenID Connect client. ✅
-- [OpenAuth](https://github.com/anomalyco/openauth) - Your own OAuth server, shared by all your apps. ✅
+- [OpenAuth](https://github.com/anomalyco/openauth) - Your own OAuth server, shared by all your apps. In beta. ✅
 - [OTPAuth](https://github.com/hectorm/otpauth) - Codes for authenticator apps. ✅
 
 </details>
@@ -193,7 +193,7 @@ Look here before you install something.
 ## Jobs and Queues
 
 - [BullMQ](https://github.com/taskforcesh/bullmq) - Queues on Redis with retries, priorities, rate limits and flows. **Pick it when** you already run Redis. ✅
-- [bunqueue](https://github.com/egeominotti/bunqueue) - Queue made for Bun that stores in SQLite, with cron and a dead-letter queue. **Pick it when** you have one server and do not want to run Redis. ✅
+- [bunqueue](https://github.com/egeominotti/bunqueue) - Queue made for Bun on SQLite or Postgres, with cron and a dead-letter queue. **Pick it when** you have one server and do not want to run Redis. ✅
 - [pg-boss](https://github.com/timgit/pg-boss) - Queue inside Postgres, so a job and your data commit together. **Pick it when** Postgres is your only database. ✅
 
 <details>
@@ -371,12 +371,12 @@ Look here before you install something.
 <details>
 <summary><b>8 more</b>: Epicenter, Hivekeep, I Don't Have Spotify, Keeper.sh, oh-my-pi, Sharkord, SliDesk, ts23d</summary>
 
-- [Epicenter](https://github.com/EpicenterHQ/epicenter) - Local-first personal apps that keep your data on your computer.
+- [Epicenter](https://github.com/EpicenterHQ/epicenter) - Personal apps in TypeScript that keep code and data in one Git repository. Developer preview.
 - [Hivekeep](https://github.com/MarlBurroW/hivekeep) - A team of personal AI agents on your own server.
 - [I Don't Have Spotify](https://github.com/sjdonado/idonthavespotify) - Turns a music link into the same song on other services.
 - [Keeper.sh](https://github.com/ridafkih/keeper.sh) - Keeps several calendars in sync.
 - [oh-my-pi](https://github.com/can1357/oh-my-pi) - Coding agent with IDE features wired in.
-- [Sharkord](https://github.com/Sharkord/sharkord) - Chat server with voice and video for small groups.
+- [Sharkord](https://github.com/Sharkord/sharkord) - Chat server with voice, video and screen sharing for small groups. In alpha.
 - [SliDesk](https://github.com/slidesk/slidesk) - Presentations from Markdown files.
 - [ts23d](https://github.com/developerz-ai/ts23d) ◆ - Writes game-ready 3D models from TypeScript; it made the bun at the top of this page. ✅
 

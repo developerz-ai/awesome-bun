@@ -56,20 +56,20 @@
 - [TanStack Start](https://github.com/TanStack/router): Full-stack React with a fully typed router, server functions and streaming. Pick it when your team writes React. `bun add @tanstack/react-start`
 - [Ultimate](https://github.com/developerz-ai/ultimate): Rails' philosophy in TypeScript: jobs, realtime, auth, mail, storage and admin in the box, on Bun, Postgres and SolidJS. Young, first released in 2026. Pick it when you want the decisions made for you, or an AI agent writes most of the code. `bun add @ultimat3/core` (made by the maintainers of this list)
 - [Akan.js](https://github.com/akan-team/akanjs): One TypeScript codebase for web, mobile and desktop apps with their server. `bun add akanjs`
-- [BareJS](https://github.com/xarhang/bareJS): Small HTTP framework that compiles its routes ahead of time. `bun add barejs`
-- [Brisa](https://github.com/brisa-build/brisa): Web components and server components with very little client code. `bun add brisa`
+- [BareJS](https://github.com/xarhang/bareJS): Web framework with validation, typed calls and WebSockets included; also runs on Node.js and Deno. `bun add barejs`
+- [Brisa](https://github.com/brisa-build/brisa): Server components and web components with very little client code. Experimental until 1.0. `bun add brisa`
 - [Bunway](https://github.com/JointOps/bunway): The Express API on top of `Bun.serve`, for moving an Express app step by step. `bun add bunway`
 - [BurgerAPI](https://github.com/Isfhan/burger-api): File-based API routes with validation and OpenAPI docs. `bun add burger-api`
-- [Carno.js](https://github.com/carnojs/carno.js): Object-oriented framework with decorators and dependency injection. `bun add @carno.js/core`
+- [Carno.js](https://github.com/carnojs/carno.js): Structure like NestJS for Bun: decorators, dependency injection, and packages for data and queues. `bun add @carno.js/core`
 - [Express](https://github.com/expressjs/express): The classic; runs on Bun unchanged, which makes it the easiest way to try Bun on an old app. `bun add express`
 - [Fastify](https://github.com/fastify/fastify): Plugin-based server with schema validation; runs on Bun unchanged. `bun add fastify`
 - [H3](https://github.com/h3js/h3): Tiny HTTP layer under Nitro and Nuxt, also good alone. `bun add h3`
-- [Milkio](https://github.com/akirarika/milkio): Typed calls between frontend and backend without generated code. `bun add milkio`
-- [Nifra](https://github.com/nifrajs/nifra): Full-stack framework with a typed client and no code generation. `bun add @nifrajs/core`
+- [Milkio](https://github.com/akirarika/milkio): Typed calls between frontend and backend without generated code. Its authors advise against production use before 1.0. `bun add milkio`
+- [Nifra](https://github.com/nifrajs/nifra): Typed APIs and server rendering for five UI libraries; the client follows from the route. `bun add @nifrajs/core`
 - [Nitro](https://github.com/nitrojs/nitro): Server toolkit with a Bun preset and one build for many hosts. `bun add nitro`
 - [PrinceJS](https://github.com/MatthewTheCoder1218/princejs): Very small backend framework for Bun. `bun add princejs`
 - [Routup](https://github.com/routup/routup): Small routing framework that does not depend on a runtime. `bun add routup`
-- [Stacks](https://github.com/stacksjs/stacks): Laravel-inspired framework for apps, APIs and libraries. `bun add stacks`
+- [Stacks](https://github.com/stacksjs/stacks): All-in-one toolkit for frontends, backends and cloud deploys. Expect breaking changes before 1.0. `bun add stacks`
 
 ## APIs
 
@@ -103,13 +103,13 @@
 - [Better Auth](https://github.com/better-auth/better-auth): Sign-in, sessions, two-factor and organizations in your own database; takes `bun:sqlite` directly. Pick it when you want full accounts without a hosted service. `bun add better-auth`
 - [jose](https://github.com/panva/jose): Sign, verify and encrypt JWTs, with no dependencies. Pick it when you only need tokens. `bun add jose`
 - [OAuth4WebAPI](https://github.com/panva/oauth4webapi): Low-level OAuth 2 and OpenID Connect client. `bun add oauth4webapi`
-- [OpenAuth](https://github.com/anomalyco/openauth): Your own OAuth server, shared by all your apps. `bun add @openauthjs/openauth`
+- [OpenAuth](https://github.com/anomalyco/openauth): Your own OAuth server, shared by all your apps. In beta. `bun add @openauthjs/openauth`
 - [OTPAuth](https://github.com/hectorm/otpauth): Codes for authenticator apps. `bun add otpauth`
 
 ## Jobs and Queues
 
 - [BullMQ](https://github.com/taskforcesh/bullmq): Queues on Redis with retries, priorities, rate limits and flows. Pick it when you already run Redis. `bun add bullmq`
-- [bunqueue](https://github.com/egeominotti/bunqueue): Queue made for Bun that stores in SQLite, with cron and a dead-letter queue. Pick it when you have one server and do not want to run Redis. `bun add bunqueue`
+- [bunqueue](https://github.com/egeominotti/bunqueue): Queue made for Bun on SQLite or Postgres, with cron and a dead-letter queue. Pick it when you have one server and do not want to run Redis. `bun add bunqueue`
 - [pg-boss](https://github.com/timgit/pg-boss): Queue inside Postgres, so a job and your data commit together. Pick it when Postgres is your only database. `bun add pg-boss`
 - [Graphile Worker](https://github.com/graphile/worker): Postgres jobs with very low delay, also started from SQL triggers. `bun add graphile-worker`
 - [Inngest](https://github.com/inngest/inngest-js): Workflows in steps that survive a crash; hosted or on your own server. `bun add inngest`
@@ -217,12 +217,12 @@
 - [Claude Code](https://github.com/anthropics/claude-code): Anthropic's coding agent, compiled to one file with `bun compile`.
 - [OpenCode](https://github.com/anomalyco/opencode): Open source coding agent for the terminal.
 - [ConvertX](https://github.com/C4illin/ConvertX): Converts files between more than 1,000 formats on your own server.
-- [Epicenter](https://github.com/EpicenterHQ/epicenter): Local-first personal apps that keep your data on your computer.
+- [Epicenter](https://github.com/EpicenterHQ/epicenter): Personal apps in TypeScript that keep code and data in one Git repository. Developer preview.
 - [Hivekeep](https://github.com/MarlBurroW/hivekeep): A team of personal AI agents on your own server.
 - [I Don't Have Spotify](https://github.com/sjdonado/idonthavespotify): Turns a music link into the same song on other services.
 - [Keeper.sh](https://github.com/ridafkih/keeper.sh): Keeps several calendars in sync.
 - [oh-my-pi](https://github.com/can1357/oh-my-pi): Coding agent with IDE features wired in.
-- [Sharkord](https://github.com/Sharkord/sharkord): Chat server with voice and video for small groups.
+- [Sharkord](https://github.com/Sharkord/sharkord): Chat server with voice, video and screen sharing for small groups. In alpha.
 - [SliDesk](https://github.com/slidesk/slidesk): Presentations from Markdown files.
 - [ts23d](https://github.com/developerz-ai/ts23d): Writes game-ready 3D models from TypeScript; it made the bun at the top of this page. `bun add @developerz.ai/ts23d` (made by the maintainers of this list)
 
