@@ -14,4 +14,4 @@
 | Keep probes in Docker, results validated, and writes isolated from package execution. | `.github/workflows/ci.yml`, `.github/workflows/weekly.yml`, and merge tests in `test/list.test.ts`. |
 | Review new entries and picks for demonstrated claims and editorial signoff; accept no runtime dependency. | `CONTRIBUTING.md` and `.dz/maintainer/reviewer.md`. |
 
-Verified on the available checkout: `CI=true bin/setup`, all seven stages of `bin/check`, the source CLI, and HTTP 200 for the local static homepage and dotenv guide. Setup reused installed dependencies. The preview process was stopped. Docker package probes and publishing were not run.
+Latest local verification, 2027-01-01T19:18:41Z during PR #3 review fixes: `bin/check` exited 0 with all seven stages passing. `bun test test/cli.test.ts` passed 13 tests, including launcher arguments and caller-relative folders. The [scorecard](../../.dz/onboarding/scorecard.md#gate_proved-ok) records the output and distinguishes it from the original unproven onboarding result. Setup, browser previews, Docker package probes and publishing were not rerun in this review round.

@@ -31,9 +31,10 @@ $ARGUMENTS
    artifact: never rebuild between the test and the publish. Sign or attest it where the
    registry supports provenance. No release workflow yet? Adding one is the change, as a
    pull request, never a publish from a laptop.
-5. Verify: install it from the registry in a clean directory (or pull the image) and run
-   a smoke check: import it, run its `--version`, start the image. Confirm the version,
-   the files included and the size.
+5. Verify: install `awesome-bun` from the registry in a clean directory and run
+   `./node_modules/.bin/awesome-bun --help`. Read the installed version from
+   `node_modules/awesome-bun/package.json` and compare it with the release version.
+   Confirm the files included and the size.
 6. A release that shipped the wrong thing is fixed by a new patch release, never by
    overwriting a published version.
 7. Report the version, where it was published, and the smoke command with its output.

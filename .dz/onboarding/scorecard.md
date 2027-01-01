@@ -1,11 +1,11 @@
 # AI-first scorecard
 
-> This card is the repository's own — established by the developerz.ai maintainer agent for the maintainers of this repository; each onboarding run rewrites the file whole, the latest run wins, and the same card is stored on the platform.
+> This card records onboarding and the latest local gate verification. Items not rechecked below remain historical onboarding observations.
 
-- Run: `run_e4444d62ca6a4c689bf75f84c97e8318`
-- Computed: 2027-01-01T19:12:32.375Z
-- Proof: **unprovable** — `bin/check` did not run green at head on this box. Nothing in the repository’s own code was changed to force it; the excerpt below is the record.
-- Score: 11 of 15 items ok
+- Onboarding run: `run_e4444d62ca6a4c689bf75f84c97e8318`
+- Gate rechecked: 2027-01-01T19:18:41Z, during PR #3 review fixes.
+- Proof: **ok**, `bin/check` exited 0 on this checkout after the launcher regression test was formatted. All seven stages passed, as recorded below.
+- Score: 13 of 15 items ok (access and layout remain historical gaps).
 
 ## `policy` — ok
 
@@ -48,8 +48,8 @@
 
 ## `access` — gap
 
-- landed 0 of 3 asked
-- still missing: GH_TOKEN, npm, ulsp
+- GH_TOKEN was reported missing during onboarding; access was not rechecked here.
+- npm publishing uses OIDC, and ulsp is a local stdio tool. Neither needs an environment variable.
 
 ## `layout` — gap
 
@@ -57,10 +57,10 @@
 - nothing moves until someone asks for it in an issue
 - apps/awesome-bun: 14 move(s)
 
-## `smoke_test` — unprovable
+## `smoke_test`: ok
 
 - test/cli.test.ts in the repository
-- ./bin/check at head: red, exit 1 (0.3s)
+- `bun test test/cli.test.ts`: 13 pass, 0 fail, including launcher arguments and caller-relative folders.
 
 ## `env_example` — ok
 
@@ -79,6 +79,31 @@
 
 - docs/README.md already present, left alone
 
-## `gate_proved` — unprovable
+## `gate_proved`: ok
 
-- ./bin/check at head: red, exit 1 (0.3s)
+- The original onboarding run reported exit 1 but stored no failing output in this card; its cause is unknown.
+- This review round first returned exit 1 with the output below. Formatting `test/cli.test.ts` resolved it.
+
+```text
+FAIL  format
+test/cli.test.ts
+1 file needs formatting. Run bun fmt to fix it.
+ok    lint
+ok    types
+ok    browser
+ok    tests
+ok    pages
+ok    site
+```
+
+- Final `bin/check`: exit 0.
+
+```text
+ok    format
+ok    lint
+ok    types
+ok    browser
+ok    tests
+ok    pages
+ok    site
+```

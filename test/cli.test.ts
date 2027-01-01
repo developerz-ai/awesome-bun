@@ -128,6 +128,39 @@ describe("a monorepo", () => {
 });
 
 describe("the command", () => {
+  test("bin/dev forwards arguments and keeps the caller's directory", async () => {
+    await Bun.write(
+      join(dir, "dev app/package.json"),
+      JSON.stringify({ dependencies: { dotenv: "1" } }),
+    );
+    for (const args of [
+      ["dev app", "--json"],
+      ["find", "jwt"],
+      ["--help"],
+      ["nowhere"],
+    ]) {
+      const child = Bun.spawn(
+        ["bash", join(import.meta.dir, "../bin/dev"), ...args],
+        {
+          cwd: dir,
+          stdout: "pipe",
+          stderr: "pipe",
+          env: { ...process.env, NO_COLOR: "1" },
+        },
+      );
+      const [out, err] = await Promise.all([
+        child.stdout.text(),
+        child.stderr.text(),
+      ]);
+      expect({ code: await child.exited, out, err }).toEqual(
+        await cli(...args),
+      );
+      if (args.includes("--json")) {
+        expect(JSON.parse(out)).toMatchObject({ total: 1, removable: 1 });
+      }
+    }
+  });
+
   test("reads the package.json in the folder", async () => {
     await Bun.write(
       join(dir, "package.json"),

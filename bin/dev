@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
 # one-command dev — established by the developerz.ai maintainer agent for the maintainers of this repository. One command; adjust as the repo grows.
 set -euo pipefail
-cd "$(dirname "$0")/.."
-bun src/cli.ts
+exec bun "$(dirname "$0")/../src/cli.ts" "$@"
