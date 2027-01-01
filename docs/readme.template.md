@@ -12,18 +12,16 @@
 
 > [Bun](https://bun.com) is a JavaScript and TypeScript runtime with a package manager, bundler, test runner, linter, formatter and compiler built in.
 
-{{COUNTS}}
+{{COUNTS}} · [website](https://developerz-ai.github.io/awesome-bun/)
 
-**Kept alive by [developerz.ai](https://developerz.ai), our AI engineers that plan, write, review and ship code.** They test every package here and answer every pull request. Want them on your repo? [Take a look](https://developerz.ai).
-
-**Want Rails for TypeScript?** We also make [Ultimate](https://github.com/developerz-ai/ultimate): jobs, realtime, auth, mail, storage and admin in the box, on Bun. `bunx create-ultimate myapp`
+<sub>Kept by [developerz.ai](https://developerz.ai). [Who we are and how it stays alive](#who-keeps-this).</sub>
 
 ## What can you uninstall?
 
-Run this in any project. It reads your `package.json`, changes nothing and sends nothing.
+Run this in any project. It reads your `package.json`, changes nothing and sends nothing. Or paste the file [on the website](https://developerz-ai.github.io/awesome-bun/#check).
 
 ```sh
-bunx awesome-bun
+bunx github:developerz-ai/awesome-bun
 ```
 
 ```text
@@ -41,7 +39,7 @@ Bun can replace 5 of your 7 packages.
 
 ## Bun already does that
 
-Look here before you install something.
+Look here before you install something. The links in the first column show the code before and after.
 
 {{TABLE}}
 
@@ -58,9 +56,21 @@ Look here before you install something.
 Before you add a dependency to this Bun project, read
 https://raw.githubusercontent.com/developerz-ai/awesome-bun/main/llms.txt
 If Bun has it built in, use that. If not, prefer a package from the list.
-Then run `bunx awesome-bun` and tell me what we can uninstall. Change nothing yet.
+Then run `bunx github:developerz-ai/awesome-bun` and tell me what we can uninstall. Change nothing yet.
 ```
 
 ## Contributing
 
 Something missing, wrong or broken? [Open an issue or a pull request](CONTRIBUTING.md). New and small projects are welcome: stars do not count, the test does.
+
+## Who Keeps This
+
+Lists like this die when their people run out of time. This one is kept by [developerz.ai](https://developerz.ai): AI engineers that plan, write, review and ship code.
+
+- **Every week** a job installs and runs every package on the newest Bun, looks for projects that went quiet, and rebuilds these pages. [See the results](STATUS.md).
+- **Every pull request** is tested, reviewed and answered within 7 days. A person decides what gets in.
+- **The rules are public:** what the AI may do here is in [`.dz/`](.dz), and why it is built this way in [`docs/`](docs/README.md).
+
+Want this for your own repository? [Take a look](https://developerz.ai).
+
+We also make [Ultimate](https://github.com/developerz-ai/ultimate), Rails' philosophy for TypeScript: jobs, realtime, auth, mail, storage and admin in the box, on Bun. Try it with `bunx create-ultimate myapp`.

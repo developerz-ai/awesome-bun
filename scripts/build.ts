@@ -4,6 +4,7 @@ import {
   type Entry,
   keyOf,
   linkOf,
+  loadExamples,
   loadReplacements,
   loadSections,
   loadStatus,
@@ -46,8 +47,10 @@ function section(s: Section, status: Status): string {
   return `## ${s.title}\n\n${top}${more}\n`;
 }
 
+const SITE = "https://developerz-ai.github.io/awesome-bun/";
+const examples = await loadExamples();
 const row = (r: Replacement) =>
-  `| ${r.need} | ${(r.shown ?? r.packages.filter((p) => !p.startsWith("@types/") && !p.includes("*")).slice(0, 3)).map((p) => `\`${p}\``).join(", ")} | ${
+  `| ${examples[r.id] ? `[${r.need}](${SITE}replace/${r.id}/)` : r.need} | ${(r.shown ?? r.packages.filter((p) => !p.startsWith("@types/") && !p.includes("*")).slice(0, 3)).map((p) => `\`${p}\``).join(", ")} | ${
     r.bun === "built in"
       ? "[built in]"
       : `[${r.bun

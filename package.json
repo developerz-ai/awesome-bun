@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "See which packages in your project Bun already replaces, and find tested libraries for the rest.",
   "keywords": ["bun", "awesome", "awesome-list", "package.json", "dependencies", "cli"],
-  "homepage": "https://github.com/developerz-ai/awesome-bun#readme",
+  "homepage": "https://developerz-ai.github.io/awesome-bun/",
   "bugs": "https://github.com/developerz-ai/awesome-bun/issues",
   "repository": { "type": "git", "url": "git+https://github.com/developerz-ai/awesome-bun.git" },
   "license": "CC0-1.0",
@@ -16,7 +16,8 @@
     "build": "bun scripts/build.ts",
     "health": "bun scripts/health.ts",
     "probe": "bun scripts/probe.ts",
-    "record": "bun scripts/record.ts"
+    "record": "bun scripts/record.ts",
+    "site": "bun scripts/site.ts"
   },
   "devDependencies": { "@types/bun": "1.5.0" }
 }

@@ -10,12 +10,14 @@ probes/ ─► scripts/probe.ts ─┐    │
 GitHub ─► scripts/health.ts ─┘
 
 data/ + src/ ─► npm ─► bunx awesome-bun
+data/ + site/ ─► scripts/site.ts ─► dist/ ─► GitHub Pages
 ```
 
 | Part | Knows | Does not know |
 | --- | --- | --- |
 | `src/data.ts` | the shape of an entry, and every rule a machine can check | Docker, GitHub, Markdown |
-| `src/scan.ts` | which packages Bun replaces, and how to read a monorepo | how it is printed |
+| `src/scan.ts` | which packages Bun replaces; also runs in the browser | files, and how it is printed |
+| `src/project.ts` | how to read a monorepo from disk | what is replaced |
 | `src/cli.ts` | arguments, colors, exit codes | the rules |
 | `scripts/probe.ts` | how to run a hostile package | what the result means for the list |
 | `scripts/record.ts` | how results change the status, and when a person must look | how the results were made |

@@ -3,7 +3,8 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadReplacements } from "../src/data.ts";
-import { readProject, scan } from "../src/scan.ts";
+import { readProject } from "../src/project.ts";
+import { scan } from "../src/scan.ts";
 
 const replacements = await loadReplacements();
 const dir = await mkdtemp(join(tmpdir(), "awesome-bun-"));
