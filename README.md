@@ -21,7 +21,7 @@
 Run this in any project. It reads your `package.json`, changes nothing and sends nothing. Or paste the file [on the website](https://developerz-ai.github.io/awesome-bun/#check).
 
 ```sh
-bunx github:developerz-ai/awesome-bun
+bunx awesome-bun
 ```
 
 ```text
@@ -401,7 +401,7 @@ Look here before you install something. The links in the first column show the c
 Before you add a dependency to this Bun project, read
 https://raw.githubusercontent.com/developerz-ai/awesome-bun/main/llms.txt
 If Bun has it built in, use that. If not, prefer a package from the list.
-Then run `bunx github:developerz-ai/awesome-bun` and tell me what we can uninstall. Change nothing yet.
+Then run `bunx awesome-bun` and tell me what we can uninstall. Change nothing yet.
 ```
 
 ## Contributing
@@ -416,6 +416,6 @@ Lists like this die when their people run out of time. This one is kept by [deve
 - **Every pull request** is tested, reviewed and answered within 7 days. A person decides what gets in.
 - **The rules are public:** what the AI may do here is in [`.dz/`](.dz), and why it is built this way in [`docs/`](docs/README.md).
 
-Want this for your own repository? [Take a look](https://developerz.ai).
+The same people keep [Awesome Automation](https://github.com/developerz-ai/awesome-automation), tools sorted by the job they do. Want this for your own repository? [Take a look](https://developerz.ai).
 
 We also make [Ultimate](https://github.com/developerz-ai/ultimate), Rails' philosophy for TypeScript: jobs, realtime, auth, mail, storage and admin in the box, on Bun. Try it with `bunx create-ultimate myapp`.

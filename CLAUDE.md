@@ -1,6 +1,6 @@
 # awesome-bun
 
-A list of tools for Bun, each package tested on the newest Bun, plus `bunx github:developerz-ai/awesome-bun`, which says what Bun can replace in a project. Public repository: every file is read by strangers.
+A list of tools for Bun, each package tested on the newest Bun, plus `bunx awesome-bun`, which says what Bun can replace in a project. Public repository: every file is read by strangers.
 
 ## Commands
 
