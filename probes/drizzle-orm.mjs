@@ -1,0 +1,10 @@
+import { drizzle } from "drizzle-orm/bun-sqlite";
+import { Database } from "bun:sqlite";
+import { sqliteTable, int, text } from "drizzle-orm/sqlite-core";
+const d = new Database(":memory:");
+d.run("create table t(id integer,n text)");
+const t = sqliteTable("t", { id: int(), n: text() });
+const db = drizzle(d);
+await db.insert(t).values({ id: 1, n: "x" });
+if ((await db.select().from(t))[0].n !== "x") throw 1;
+await import("drizzle-orm/bun-sql");

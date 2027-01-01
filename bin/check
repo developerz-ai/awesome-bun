@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# The gate. CI runs this same file. --fix repairs what it can first.
+set -uo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+case "${1:-}" in
+  "") ;;
+  --fix) bun fmt src scripts test probes && bun lint --fix src scripts test probes && bun run build || exit 1 ;;
+  *) echo "usage: bin/check [--fix]" >&2; exit 2 ;;
+esac
+
+log=$(mktemp -d)
+trap 'rm -rf "$log"' EXIT
+failed=0
+declare -A pids=()
+step() { local name=$1; shift; "$@" >"$log/$name" 2>&1 & pids[$name]=$!; }
+step format bun fmt --check src scripts test probes
+step lint bun lint src scripts test probes
+step types bun check
+step tests bun test
+step pages bun scripts/build.ts --check
+for name in format lint types tests pages; do
+  if wait "${pids[$name]}"; then echo "ok    $name"; else echo "FAIL  $name"; cat "$log/$name"; failed=1; fi
+done
+exit "$failed"

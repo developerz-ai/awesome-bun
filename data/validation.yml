@@ -1,0 +1,7 @@
+- { name: Zod, repo: colinhacks/zod, npm: zod, pick: true, what: "The schema library most others plug into.", when: "you want the one everything supports" }
+- { name: Valibot, repo: open-circle/valibot, npm: valibot, pick: true, what: "Zod's idea in small pieces, so the browser loads only what you use.", when: "bundle size matters" }
+- { name: ArkType, repo: arktypeio/arktype, npm: arktype, pick: true, what: "Write schemas in TypeScript's own syntax.", when: "you think in types and validate a lot of data" }
+- { name: ArkEnv, repo: yamcodes/arkenv, npm: "@arkenv/core", add: [arktype], what: "Checks environment variables at start-up, with types." }
+- { name: Effect, repo: Effect-TS/effect, npm: effect, what: "Typed errors, retries, concurrency and schemas as one system; a big step, not a small library." }
+- { name: Envalid, repo: af/envalid, npm: envalid, what: "Small and simple check of environment variables." }
+- { name: TypeBox, repo: sinclairzx81/typebox, npm: typebox, what: "Schemas that are plain JSON Schema." }

@@ -1,0 +1,236 @@
+# Awesome Bun
+
+> Tools and libraries for the Bun JavaScript runtime, each package tested on Bun 1.5.0 (2027-01-01). Before you add a dependency, check the first list: Bun may have it built in.
+
+## Built into Bun: do not install these
+
+- Lint: use `bun lint` (Bun 1.5.0+) instead of eslint, oxlint, typescript-eslint, @typescript-eslint/*, @eslint/js. [Docs](https://bun.com/docs/lint). Reads your ESLint config. `bun lint --doctor` says which packages can go; some plugins still need ESLint.
+- Format: use `bun fmt` (Bun 1.4.4+) instead of prettier, oxfmt, prettier-plugin-svelte, prettier-plugin-tailwindcss, prettier-plugin-packagejson. [Docs](https://bun.com/docs/format). Reads your Prettier config.
+- Lint and format in one: use `bun lint` or `bun fmt` (Bun 1.5.0+) instead of @biomejs/biome. [Docs](https://bun.com/docs/lint). Bun reads ESLint, oxlint, Prettier and oxfmt settings. Move your Biome rules by hand.
+- Check types: use `bun check` (Bun 1.4.3+) instead of tsc --noEmit. [Docs](https://bun.com/docs/runtime/check). Your editor still uses the `typescript` package.
+- Test: use `bun test` (Bun 1.0.0+) instead of vitest, jest, ts-jest, babel-jest, @types/jest, mocha, @vitest/*. [Docs](https://bun.com/docs/test). Runs files written for Vitest since 1.5. Vitest's browser mode is not in Bun.
+- Run TypeScript: use `bun --watch app.ts` (Bun 1.0.0+) instead of tsx, ts-node, ts-node-dev, nodemon, @swc-node/register, esbuild-register. [Docs](https://bun.com/docs/runtime/watch-mode).
+- Load .env: use built in (Bun 1.0.0+) instead of dotenv, dotenv-cli, dotenv-expand. [Docs](https://bun.com/docs/runtime/environment-variables).
+- Ship one file: use `bun compile` (Bun 1.5.0+) instead of pkg, @yao-pkg/pkg, nexe. [Docs](https://bun.com/docs/bundler). Real machine code. The program does not read `.env` on its own.
+- Postgres: use `Bun.sql` (Bun 1.2.0+) instead of pg, postgres, @types/pg. [Docs](https://bun.com/docs/runtime/sql). Check that your ORM has a `Bun.sql` driver; Drizzle has.
+- MySQL: use `Bun.SQL` (Bun 1.3.0+) instead of mysql2, mysql, mariadb. [Docs](https://bun.com/docs/runtime/sql). Check that your ORM has a `Bun.SQL` driver.
+- SQLite: use `bun:sqlite` (Bun 1.0.0+) instead of better-sqlite3, sqlite3, sqlite, @types/better-sqlite3. [Docs](https://bun.com/docs/runtime/sqlite).
+- Redis: use `Bun.redis` (Bun 1.3.0+) instead of ioredis, redis, @types/ioredis. [Docs](https://bun.com/docs/runtime/redis). No Cluster or Sentinel. BullMQ and others bring their own client.
+- S3 files: use `Bun.s3` (Bun 1.2.0+) instead of @aws-sdk/client-s3, @aws-sdk/s3-request-presigner, @aws-sdk/lib-storage, minio. [Docs](https://bun.com/docs/runtime/s3). Reads, writes, lists and presigns. Bucket settings still need the SDK.
+- Hash passwords: use `Bun.password` (Bun 1.0.0+) instead of bcrypt, bcryptjs, argon2, @node-rs/argon2, @node-rs/bcrypt, @types/bcrypt, @types/bcryptjs. [Docs](https://bun.com/docs/runtime/hashing). Checks your old bcrypt and argon2 hashes too.
+- Shell commands: use `Bun.$` (Bun 1.1.0+) instead of execa, zx, shelljs, cross-spawn. [Docs](https://bun.com/docs/runtime/shell).
+- WebSocket server: use `Bun.serve` (Bun 1.0.0+) instead of ws, @types/ws. [Docs](https://bun.com/docs/runtime/http/websockets). `ws` also works on Bun without changes.
+- Bundle: use `bun build` (Bun 1.0.0+) instead of esbuild, webpack, webpack-cli, parcel, ncc, @vercel/ncc. [Docs](https://bun.com/docs/bundler). Keep Vite or webpack when a framework or plugin needs it.
+- Type files for a library: use `bun build --dts` (Bun 1.5.0+) instead of rollup-plugin-dts, bun-plugin-dts, dts-bundle-generator, @microsoft/api-extractor. [Docs](https://bun.com/docs/bundler).
+- Run scripts together: use `bun run --parallel` (Bun 1.4.0+) instead of concurrently, npm-run-all, npm-run-all2. [Docs](https://bun.com/docs/runtime).
+- Check staged files: use `bun fmt --staged` (Bun 1.5.0+) instead of lint-staged, pretty-quick. [Docs](https://bun.com/docs/format). `bun lint --staged` too. Keep lint-staged for other commands.
+- Patch a package: use `bun patch` (Bun 1.2.0+) instead of patch-package, postinstall-postinstall. [Docs](https://bun.com/docs/pm/cli/patch).
+- Cron: use `Bun.cron` (Bun 1.4.0+) instead of node-cron, cron, croner, node-schedule, @types/node-cron. [Docs](https://bun.com/docs/runtime/cron).
+- Resize images: use `Bun.Image` (Bun 1.4.0+) instead of sharp, jimp. [Docs](https://bun.com/docs/runtime/image). No AVIF or HEIC on Linux.
+- Headless browser: use `Bun.WebView` (Bun 1.4.0+) instead of puppeteer, puppeteer-core. [Docs](https://bun.com/docs/runtime/webview). Still experimental.
+- Markdown: use `Bun.markdown` (Bun 1.4.0+) instead of marked, markdown-it, showdown, @types/markdown-it. [Docs](https://bun.com/docs/runtime/markdown).
+- YAML: use `Bun.YAML` (Bun 1.3.0+) instead of js-yaml, yaml, @types/js-yaml. [Docs](https://bun.com/docs/runtime/yaml). Keep `yaml` when you edit a file and must keep its comments.
+- TOML: use `Bun.TOML` (Bun 1.0.0+) instead of @iarna/toml, smol-toml, toml. [Docs](https://bun.com/docs/runtime/toml). Writing TOML came with 1.4.
+- JSON5 and JSONC: use `Bun.JSON5` or `Bun.JSONC` (Bun 1.4.0+) instead of json5, jsonc-parser, strip-json-comments, comment-json. [Docs](https://bun.com/docs/runtime/json5).
+- JSON Lines: use `Bun.JSONL` (Bun 1.4.0+) instead of ndjson, split2, jsonlines. [Docs](https://bun.com/docs/runtime/jsonl).
+- XML: use `Bun.XML` (Bun 1.4.0+) instead of fast-xml-parser, xml2js, xml-js, @types/xml2js. [Docs](https://bun.com/docs/runtime/xml).
+- Tar and zip: use `Bun.Archive` (Bun 1.4.0+) instead of tar, tar-stream, archiver, adm-zip, jszip, yauzl, yazl, extract-zip, unzipper. [Docs](https://bun.com/docs/runtime/archive). Zip came with 1.5.
+- Compare text: use `Bun.diff` (Bun 1.5.0+) instead of diff, @types/diff. [Docs](https://bun.com/docs/runtime/diff). Same result shape as the `diff` package.
+- Find files: use `Bun.Glob` (Bun 1.1.0+) instead of glob, fast-glob, globby, tinyglobby, @types/glob. [Docs](https://bun.com/docs/runtime/glob).
+- Terminal text: use `Bun.stringWidth` or `Bun.stripANSI` (Bun 1.3.0+) instead of string-width, strip-ansi, wrap-ansi, slice-ansi, cli-truncate. [Docs](https://bun.com/docs/runtime/utils).
+- Pseudo-terminal: use `Bun.Terminal` (Bun 1.4.0+) instead of node-pty, @lydell/node-pty. [Docs](https://bun.com/docs/runtime/child-process).
+- UUIDs: use `crypto.randomUUID` or `Bun.randomUUIDv7` (Bun 1.2.0+) instead of uuid, @types/uuid, uuidv7. [Docs](https://bun.com/docs/runtime/utils).
+- HTTP requests: use `fetch` (Bun 1.0.0+) instead of node-fetch, cross-fetch, isomorphic-fetch, @types/node-fetch, form-data, abort-controller, whatwg-fetch. [Docs](https://bun.com/docs/runtime/networking/fetch).
+- Cookies: use `Bun.CookieMap` (Bun 1.3.0+) instead of cookie, cookie-parser, @types/cookie. [Docs](https://bun.com/docs/runtime/cookies).
+- CSRF tokens: use `Bun.CSRF` (Bun 1.3.0+) instead of csurf, csrf, csrf-csrf. [Docs](https://bun.com/docs/runtime/csrf).
+- System keychain: use `Bun.secrets` (Bun 1.3.0+) instead of keytar. [Docs](https://bun.com/docs/runtime/secrets).
+- Deep equality: use `Bun.deepEquals` (Bun 1.0.0+) instead of fast-deep-equal, deep-equal, dequal, lodash.isequal. [Docs](https://bun.com/docs/runtime/utils).
+- Escape HTML: use `Bun.escapeHTML` (Bun 1.0.0+) instead of escape-html, html-escaper, @types/escape-html. [Docs](https://bun.com/docs/runtime/utils).
+- Find a program: use `Bun.which` (Bun 1.0.0+) instead of which, command-exists, @types/which. [Docs](https://bun.com/docs/runtime/utils).
+- Match paths: use `URLPattern` (Bun 1.4.0+) instead of path-to-regexp, url-pattern, urlpattern-polyfill. [Docs](https://bun.com/docs/runtime/web-apis).
+
+## Web Frameworks
+
+- [Hono](https://github.com/honojs/hono): Router and middleware on web standards; the same code runs on Bun, Workers and Node.js. Pick it when you want to keep the door open to other runtimes. `bun add hono`
+- [Elysia](https://github.com/elysiajs/elysia): Framework made for Bun first, with types that reach from the route to the client. Pick it when you are on Bun to stay and want validation, types and OpenAPI from one schema. `bun add elysia`
+- [TanStack Start](https://github.com/TanStack/router): Full-stack React with a fully typed router, server functions and streaming. Pick it when your team writes React. `bun add @tanstack/react-start`
+- [Ultimate](https://github.com/developerz-ai/ultimate): Rails' philosophy in TypeScript: jobs, realtime, auth, mail, storage and admin in the box, on Bun, Postgres and SolidJS. Young, first released in 2026. Pick it when you want the decisions made for you, or an AI agent writes most of the code. `bun add @ultimat3/core` (made by the maintainers of this list)
+- [Akan.js](https://github.com/akan-team/akanjs): One TypeScript codebase for web, mobile and desktop apps with their server. `bun add akanjs`
+- [BareJS](https://github.com/xarhang/bareJS): Small HTTP framework that compiles its routes ahead of time. `bun add barejs`
+- [Brisa](https://github.com/brisa-build/brisa): Web components and server components with very little client code. `bun add brisa`
+- [Bunway](https://github.com/JointOps/bunway): The Express API on top of `Bun.serve`, for moving an Express app step by step. `bun add bunway`
+- [BurgerAPI](https://github.com/Isfhan/burger-api): File-based API routes with validation and OpenAPI docs. `bun add burger-api`
+- [Carno.js](https://github.com/carnojs/carno.js): Object-oriented framework with decorators and dependency injection. `bun add @carno.js/core`
+- [Express](https://github.com/expressjs/express): The classic; runs on Bun unchanged, which makes it the easiest way to try Bun on an old app. `bun add express`
+- [Fastify](https://github.com/fastify/fastify): Plugin-based server with schema validation; runs on Bun unchanged. `bun add fastify`
+- [H3](https://github.com/h3js/h3): Tiny HTTP layer under Nitro and Nuxt, also good alone. `bun add h3`
+- [Milkio](https://github.com/akirarika/milkio): Typed calls between frontend and backend without generated code. `bun add milkio`
+- [Nifra](https://github.com/nifrajs/nifra): Full-stack framework with a typed client and no code generation. `bun add @nifrajs/core`
+- [Nitro](https://github.com/nitrojs/nitro): Server toolkit with a Bun preset and one build for many hosts. `bun add nitro`
+- [PrinceJS](https://github.com/MatthewTheCoder1218/princejs): Very small backend framework for Bun. `bun add princejs`
+- [Routup](https://github.com/routup/routup): Small routing framework that does not depend on a runtime. `bun add routup`
+- [Stacks](https://github.com/stacksjs/stacks): Laravel-inspired framework for apps, APIs and libraries. `bun add stacks`
+
+## APIs
+
+- [oRPC](https://github.com/middleapi/orpc): Typed procedures that are also a real OpenAPI service. Pick it when other teams or languages call your API too. `bun add @orpc/server`
+- [tRPC](https://github.com/trpc/trpc): Call server functions from the client with full types and no schema files. Pick it when both sides are TypeScript in one repo. `bun add @trpc/server`
+- [GraphQL Yoga](https://github.com/graphql-hive/graphql-yoga): GraphQL server that plugs straight into `Bun.serve`. Pick it when your clients ask for very different shapes of data. `bun add graphql-yoga`
+- [Better SSE](https://github.com/MatthewWid/better-sse): Server-sent events with sessions, channels and no dependencies. `bun add better-sse`
+- [Eden](https://github.com/elysiajs/eden): Typed client for an Elysia server, without code generation. `bun add @elysiajs/eden`
+- [Elysia OpenAPI](https://github.com/elysiajs/elysia-openapi): API docs page made from your Elysia routes. `bun add @elysiajs/openapi`
+- [HatTip](https://github.com/hattipjs/hattip): Write one request handler and run it on any JavaScript server. `bun add @hattip/adapter-bun`
+- [Hitlimit](https://github.com/JointOps/hitlimit-monorepo): Rate limiting for Bun servers, in memory, SQLite or Redis. `bun add @joint-ops/hitlimit-bun`
+- [Hono Zod OpenAPI](https://github.com/honojs/middleware): Validation and OpenAPI docs for Hono from one Zod schema. `bun add @hono/zod-openapi`
+- [MQTTKit](https://github.com/keyp-dev/mqttkit): Elysia-style apps for MQTT, for devices and sensors. `bun add @mqttkit/core`
+- [Sigflint](https://github.com/bompus/sigflint): Signs requests to any AWS service without the AWS SDK. `bun add sigflint`
+
+## Databases and ORMs
+
+- [Drizzle](https://github.com/drizzle-team/drizzle-orm): Typed SQL with drivers for `bun:sqlite` and `Bun.sql`. Pick it when you like SQL and want types on top. `bun add drizzle-orm`
+- [Kysely](https://github.com/kysely-org/kysely): Typed query builder and nothing more. Pick it when you want to write the query yourself and keep the layer thin. `bun add kysely`
+- [Prisma](https://github.com/prisma/orm): Schema file, migrations, a typed client and a data browser. Pick it when a team needs one clear schema and ready tools around it. `bun add @prisma/client`
+- [AxioDB](https://github.com/nexoral/AxioDB): Embedded document database that lives in your process. `bun add axiodb`
+- [Bundis](https://github.com/Munsunty/bundis): Redis-compatible server that stores in SQLite, for tests and small apps. `bun add bundis`
+- [MikroORM](https://github.com/mikro-orm/mikro-orm): Data-mapper ORM with a unit of work, for rich domain models. `bun add @mikro-orm/core`
+- [Mongoose](https://github.com/Automattic/mongoose): Schemas and models for MongoDB. `bun add mongoose`
+- [Orama](https://github.com/oramasearch/orama): Full-text and vector search inside your app, no server needed. `bun add @orama/orama`
+- [PGlite](https://github.com/electric-sql/pglite): Real Postgres in your process; great for tests. `bun add @electric-sql/pglite`
+- [ZenStack](https://github.com/zenstackhq/zenstack): Typed data layer with access rules written next to the schema. `bun add @zenstackhq/orm`
+
+## Auth
+
+- [Better Auth](https://github.com/better-auth/better-auth): Sign-in, sessions, two-factor and organizations in your own database; takes `bun:sqlite` directly. Pick it when you want full accounts without a hosted service. `bun add better-auth`
+- [jose](https://github.com/panva/jose): Sign, verify and encrypt JWTs, with no dependencies. Pick it when you only need tokens. `bun add jose`
+- [OAuth4WebAPI](https://github.com/panva/oauth4webapi): Low-level OAuth 2 and OpenID Connect client. `bun add oauth4webapi`
+- [OpenAuth](https://github.com/anomalyco/openauth): Your own OAuth server, shared by all your apps. `bun add @openauthjs/openauth`
+- [OTPAuth](https://github.com/hectorm/otpauth): Codes for authenticator apps. `bun add otpauth`
+
+## Jobs and Queues
+
+- [BullMQ](https://github.com/taskforcesh/bullmq): Queues on Redis with retries, priorities, rate limits and flows. Pick it when you already run Redis. `bun add bullmq`
+- [bunqueue](https://github.com/egeominotti/bunqueue): Queue made for Bun that stores in SQLite, with cron and a dead-letter queue. Pick it when you have one server and do not want to run Redis. `bun add bunqueue`
+- [pg-boss](https://github.com/timgit/pg-boss): Queue inside Postgres, so a job and your data commit together. Pick it when Postgres is your only database. `bun add pg-boss`
+- [Graphile Worker](https://github.com/graphile/worker): Postgres jobs with very low delay, also started from SQL triggers. `bun add graphile-worker`
+- [Inngest](https://github.com/inngest/inngest-js): Workflows in steps that survive a crash; hosted or on your own server. `bun add inngest`
+- [Trigger.dev](https://github.com/triggerdotdev/trigger.dev): Long-running background tasks with a dashboard. `bun add @trigger.dev/sdk`
+
+## Validation and Config
+
+- [Zod](https://github.com/colinhacks/zod): The schema library most others plug into. Pick it when you want the one everything supports. `bun add zod`
+- [Valibot](https://github.com/open-circle/valibot): Zod's idea in small pieces, so the browser loads only what you use. Pick it when bundle size matters. `bun add valibot`
+- [ArkType](https://github.com/arktypeio/arktype): Write schemas in TypeScript's own syntax. Pick it when you think in types and validate a lot of data. `bun add arktype`
+- [ArkEnv](https://github.com/yamcodes/arkenv): Checks environment variables at start-up, with types. `bun add @arkenv/core`
+- [Effect](https://github.com/Effect-TS/effect): Typed errors, retries, concurrency and schemas as one system; a big step, not a small library. `bun add effect`
+- [Envalid](https://github.com/af/envalid): Small and simple check of environment variables. `bun add envalid`
+- [TypeBox](https://github.com/sinclairzx81/typebox): Schemas that are plain JSON Schema. `bun add typebox`
+
+## Testing
+
+- [happy-dom](https://github.com/capricorn86/happy-dom): A browser DOM without a browser. Pick it when you test components with `bun test`. `bun add happy-dom`
+- [Playwright](https://github.com/microsoft/playwright): Drives real Chromium, Firefox and WebKit. Pick it when the test must see what a user sees. `bun add playwright`
+- [Testing Library](https://github.com/testing-library/react-testing-library): Tests components the way people use them. Pick it when you use React. `bun add @testing-library/react`
+- [Faker](https://github.com/faker-js/faker): Realistic fake names, addresses and text. `bun add @faker-js/faker`
+- [MSW](https://github.com/mswjs/msw): Fakes HTTP at the network level. Use version 2: version 3.0.13 does not catch `fetch` on Bun 1.5, though it does on Node.js. `bun add msw@2`
+- [Poku](https://github.com/wellwelwel/poku): One small test runner for Bun, Node.js and Deno. `bun add poku`
+- [Testcontainers](https://github.com/testcontainers/testcontainers-node): Starts a real database in Docker for each test run. `bun add testcontainers`
+
+## CLI and Terminal
+
+- [OpenTUI](https://github.com/anomalyco/opentui): Terminal interfaces with a native core; the OpenCode team makes it. Pick it when you build a full-screen terminal app. `bun add @opentui/core`
+- [Ink](https://github.com/vadimdemedes/ink): React for the terminal. Pick it when you know React and want its components. `bun add ink`
+- [Clack](https://github.com/bombshell-dev/clack): Good-looking prompts, spinners and menus. Pick it when your tool asks a few questions. `bun add @clack/prompts`
+- [bun-pty](https://github.com/sursatech/bun-pty): Runs a program in a pseudo-terminal. `bun add bun-pty`
+- [CAC](https://github.com/cacjs/cac): Small parser for commands and flags. `bun add cac`
+- [Citty](https://github.com/unjs/citty): Typed commands and subcommands. `bun add citty`
+- [Commander.js](https://github.com/tj/commander.js): The well-known parser for commands and flags. `bun add commander`
+- [Crust](https://github.com/chenxin-yan/crust): CLI framework in modules, with typed flags. `bun add @crustjs/core`
+
+## Desktop and Graphics
+
+- [Electrobun](https://github.com/blackboardsh/electrobun): Small, fast desktop apps in TypeScript, with Bun as the default runtime. Pick it when Electron is too heavy for you. `bun add electrobun`
+- [bun-ffmpeg](https://github.com/KenjiGinjo/bun-ffmpeg): Converts and streams audio through FFmpeg. `bun add bun-ffmpeg`
+- [Sharp](https://github.com/lovell/sharp): Image processing for what `Bun.Image` does not cover, such as AVIF on Linux. `bun add sharp`
+- [Tarve](https://github.com/omarcosr/tarve): Native windows from TSX, without a web view. `bun add @tarve/core`
+- [wgpu-bun](https://github.com/argon-chat/wgpu): WebGPU on the server or desktop through `bun:ffi`. `bun add wgpu-bun`
+
+## Build and Monorepo
+
+- [Turborepo](https://github.com/vercel/turborepo): Runs only the tasks whose inputs changed, with a cache you can share. Pick it when you have a few packages and want a quick win. `bun add turbo`
+- [tsdown](https://github.com/rolldown/tsdown): Builds a library for npm with types, ESM and CommonJS. Pick it when you publish packages and `bun build --library` is not enough. `bun add tsdown`
+- [Changesets](https://github.com/changesets/changesets): Versions and changelogs for many packages. Pick it when you release several packages from one repo. `bun add @changesets/cli`
+- [bumpp](https://github.com/made-in-common/bumpp): Asks for the next version, then commits, tags and pushes. `bun add bumpp`
+- [bun-plugin-solid](https://github.com/dsnchz/bun-plugin-solid): Compiles SolidJS in Bun's bundler and runtime. `bun add @dschz/bun-plugin-solid`
+- [bun-plugin-tailwind](https://github.com/tailwindlabs/tailwindcss): Tailwind CSS in Bun's bundler and dev server. `bun add bun-plugin-tailwind`
+- [bunup](https://github.com/bunup/bunup): Library builds on top of Bun's own bundler. `bun add bunup`
+- [Knip](https://github.com/webpro-nl/knip): Finds files, exports and packages nobody uses. `bun add knip`
+- [Lefthook](https://github.com/evilmartians/lefthook): Git hooks that run in parallel, set in one file. `bun add lefthook`
+- [moon](https://github.com/titon/moon): Monorepo build system that also pins the tools each project uses. `bun add @moonrepo/cli`
+- [ni](https://github.com/made-in-common/ni): One command that calls the right package manager in every repo. `bun add @antfu/ni`
+- [publint](https://github.com/publint/publint): Checks that a package will work for others before you publish it. `bun add publint`
+- [Syncpack](https://github.com/JamieMason/syncpack): Keeps one version of each dependency across a monorepo. `bun add syncpack`
+
+## Deploy
+
+- [setup-bun](https://github.com/oven-sh/setup-bun): The official GitHub Action. Pick it when your CI is GitHub Actions.
+- [Coolify](https://github.com/coollabsio/coolify): Your own Vercel on your own server; builds Bun apps from a Git push. Pick it when you want a dashboard and low cost.
+- [mise](https://github.com/jdx/mise): Pins the Bun version per project, with your other tools. Pick it when a repo needs more than Bun.
+- [bun-node](https://github.com/ImBIOS/bun-node): Docker images with both Bun and Node.js.
+- [Dokploy](https://github.com/Dokploy/dokploy): Deploys apps and databases to your own servers with Docker.
+- [Railpack](https://github.com/railwayapp/railpack): Turns a repo into a container image without a Dockerfile.
+
+## Logging and Monitoring
+
+- [Pino](https://github.com/pinojs/pino): Fast JSON logs. Pick it when a log service reads them. `bun add pino`
+- [LogTape](https://github.com/dahlia/logtape): Logging with no dependencies that is also safe inside a library. Pick it when you write a library, or run on several runtimes. `bun add @logtape/logtape`
+- [Sentry](https://github.com/getsentry/sentry-javascript): Errors and traces, with an SDK made for Bun. Pick it when you want to hear about a crash before your users tell you. `bun add @sentry/bun`
+- [OpenTelemetry](https://github.com/open-telemetry/opentelemetry-js): Traces and metrics in the open standard; works since Bun 1.4. `bun add @opentelemetry/sdk-node`
+
+## AI and Agents
+
+- [AI SDK](https://github.com/vercel/ai): One API for many model providers, with streaming and tools. Pick it when you add AI to an app. `bun add ai`
+- [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk): Build servers and clients for the Model Context Protocol. Pick it when AI agents should use your product. `bun add @modelcontextprotocol/sdk`
+- [Mastra](https://github.com/mastra-ai/mastra): Agents, workflows, memory and evals as one framework. Pick it when the agent is the product. `bun add @mastra/core`
+- [Anthropic SDK](https://github.com/anthropics/anthropic-sdk-typescript): Official client for Claude. `bun add @anthropic-ai/sdk`
+- [LangGraph.js](https://github.com/langchain-ai/langgraphjs): Agents as graphs that can stop and continue. `bun add @langchain/langgraph`
+- [Multi AI Router](https://github.com/developerz-ai/multi-ai-router): Puts your AI subscriptions and API keys behind one address on your own server, with failover. (made by the maintainers of this list)
+- [OpenAI SDK](https://github.com/openai/openai-node): Official client for OpenAI, also used with compatible providers. `bun add openai`
+- [UI Debugger MCP](https://github.com/developerz-ai/ui-debugger-mcp): A small agent that clicks through your UI and reports what is broken. `bun add @developerz.ai/ui-debugger-mcp` (made by the maintainers of this list)
+- [Universal LSP](https://github.com/developerz-ai/universal-lsp): Shows an agent or editor who calls what in TypeScript and 50 other languages; starts with `bunx`. `bun add @developerz.ai/ulsp` (made by the maintainers of this list)
+
+## Bots and Messaging
+
+- [grammY](https://github.com/grammyjs/grammY): Telegram bots. Pick it when you want typed updates and many ready plugins. `bun add grammy`
+- [discord.js](https://github.com/discordjs/discord.js): Discord bots. Pick it when you want the library with the most examples. `bun add discord.js`
+- [Fedify](https://github.com/fedify-dev/fedify): Servers that talk to Mastodon and the rest of the fediverse. `bun add @fedify/fedify`
+- [React Email](https://github.com/resend/react-email): Emails as React components. `bun add react-email`
+
+## Starters
+
+- [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack): Choose the parts and get a typed full-stack app that runs on Bun. Pick it when you know what you want in your stack.
+- [React Starter Kit](https://github.com/kriasoft/react-starter-kit): SaaS base with Bun, tRPC, Postgres and Stripe for Cloudflare Workers. Pick it when you start a paid product.
+- [Extro](https://github.com/turbostarter/extro): Browser extensions with React and Bun.
+- [T4 App](https://github.com/timothymiller/t4-app): One app for iOS, Android and the web.
+
+## Built with Bun
+
+- [Claude Code](https://github.com/anthropics/claude-code): Anthropic's coding agent, compiled to one file with `bun compile`.
+- [OpenCode](https://github.com/anomalyco/opencode): Open source coding agent for the terminal.
+- [ConvertX](https://github.com/C4illin/ConvertX): Converts files between more than 1,000 formats on your own server.
+- [Epicenter](https://github.com/EpicenterHQ/epicenter): Local-first personal apps that keep your data on your computer.
+- [Hivekeep](https://github.com/MarlBurroW/hivekeep): A team of personal AI agents on your own server.
+- [I Don't Have Spotify](https://github.com/sjdonado/idonthavespotify): Turns a music link into the same song on other services.
+- [Keeper.sh](https://github.com/ridafkih/keeper.sh): Keeps several calendars in sync.
+- [oh-my-pi](https://github.com/can1357/oh-my-pi): Coding agent with IDE features wired in.
+- [Sharkord](https://github.com/Sharkord/sharkord): Chat server with voice and video for small groups.
+- [SliDesk](https://github.com/slidesk/slidesk): Presentations from Markdown files.
+- [ts23d](https://github.com/developerz-ai/ts23d): Writes game-ready 3D models from TypeScript; it made the bun at the top of this page. `bun add @developerz.ai/ts23d` (made by the maintainers of this list)
+
+## Learn
+
+- [Bun Docs](https://bun.com/docs): Clear and complete; start here.
+- [Bun Guides](https://bun.com/docs/guides): Short answers to "how do I do X".
+- [Bun 1.5](https://bun.com/1.5): What is new, and what breaks when you upgrade.
+- [Bun Discord](https://bun.com/discord): Ask the team and other users.
+- [Bun for AI Agents](https://bun.com/llms.txt): All docs pages as one link list for your coding agent.
+- [Node.js Compatibility](https://bun.com/docs/runtime/nodejs-compat): What works and what does not, module by module. Read it before you move an app.

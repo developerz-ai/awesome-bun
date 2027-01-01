@@ -1,0 +1,9 @@
+- { name: AI SDK, repo: vercel/ai, npm: ai, pick: true, what: "One API for many model providers, with streaming and tools.", when: "you add AI to an app" }
+- { name: MCP TypeScript SDK, repo: modelcontextprotocol/typescript-sdk, npm: "@modelcontextprotocol/sdk", add: [zod], pick: true, what: "Build servers and clients for the Model Context Protocol.", when: "AI agents should use your product" }
+- { name: Mastra, repo: mastra-ai/mastra, npm: "@mastra/core", add: [zod], pick: true, what: "Agents, workflows, memory and evals as one framework.", when: "the agent is the product" }
+- { name: Anthropic SDK, repo: anthropics/anthropic-sdk-typescript, npm: "@anthropic-ai/sdk", what: "Official client for Claude." }
+- { name: LangGraph.js, repo: langchain-ai/langgraphjs, npm: "@langchain/langgraph", add: ["@langchain/core"], what: "Agents as graphs that can stop and continue." }
+- { name: Multi AI Router, repo: developerz-ai/multi-ai-router, ours: true, what: "Puts your AI subscriptions and API keys behind one address on your own server, with failover." }
+- { name: OpenAI SDK, repo: openai/openai-node, npm: openai, what: "Official client for OpenAI, also used with compatible providers." }
+- { name: UI Debugger MCP, repo: developerz-ai/ui-debugger-mcp, npm: "@developerz.ai/ui-debugger-mcp", ours: true, what: "A small agent that clicks through your UI and reports what is broken." }
+- { name: Universal LSP, repo: developerz-ai/universal-lsp, npm: "@developerz.ai/ulsp", ours: true, scripts: true, what: "Shows an agent or editor who calls what in TypeScript and 50 other languages; starts with `bunx`." }

@@ -1,0 +1,4 @@
+- { name: grammY, repo: grammyjs/grammY, npm: grammy, pick: true, what: "Telegram bots.", when: "you want typed updates and many ready plugins" }
+- { name: discord.js, repo: discordjs/discord.js, npm: discord.js, pick: true, what: "Discord bots.", when: "you want the library with the most examples" }
+- { name: Fedify, repo: fedify-dev/fedify, npm: "@fedify/fedify", what: "Servers that talk to Mastodon and the rest of the fediverse." }
+- { name: React Email, repo: resend/react-email, npm: react-email, add: [react, react-dom], what: "Emails as React components." }

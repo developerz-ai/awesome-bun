@@ -1,0 +1,8 @@
+- { name: OpenTUI, repo: anomalyco/opentui, npm: "@opentui/core", pick: true, what: "Terminal interfaces with a native core; the OpenCode team makes it.", when: "you build a full-screen terminal app" }
+- { name: Ink, repo: vadimdemedes/ink, npm: ink, add: [react], pick: true, what: "React for the terminal.", when: "you know React and want its components" }
+- { name: Clack, repo: bombshell-dev/clack, npm: "@clack/prompts", pick: true, what: "Good-looking prompts, spinners and menus.", when: "your tool asks a few questions" }
+- { name: bun-pty, repo: sursatech/bun-pty, npm: bun-pty, what: "Runs a program in a pseudo-terminal." }
+- { name: CAC, repo: cacjs/cac, npm: cac, what: "Small parser for commands and flags." }
+- { name: Citty, repo: unjs/citty, npm: citty, what: "Typed commands and subcommands." }
+- { name: Commander.js, repo: tj/commander.js, npm: commander, what: "The well-known parser for commands and flags." }
+- { name: Crust, repo: chenxin-yan/crust, npm: "@crustjs/core", what: "CLI framework in modules, with typed flags." }

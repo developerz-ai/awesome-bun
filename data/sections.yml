@@ -1,0 +1,18 @@
+# The order of the list. Each id is a file in this folder.
+- { id: frameworks, title: Web Frameworks }
+- { id: apis, title: APIs }
+- { id: databases, title: Databases and ORMs }
+- { id: auth, title: Auth }
+- { id: jobs, title: Jobs and Queues }
+- { id: validation, title: Validation and Config }
+- { id: testing, title: Testing }
+- { id: terminal, title: CLI and Terminal }
+- { id: desktop, title: Desktop and Graphics }
+- { id: build, title: Build and Monorepo }
+- { id: deploy, title: Deploy }
+- { id: logging, title: Logging and Monitoring }
+- { id: ai, title: AI and Agents }
+- { id: messaging, title: Bots and Messaging }
+- { id: starters, title: Starters }
+- { id: built-with-bun, title: Built with Bun }
+- { id: learn, title: Learn }

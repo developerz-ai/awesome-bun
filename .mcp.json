@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "bun-docs": { "type": "http", "url": "https://bun.com/docs/mcp" },
+    "ulsp": { "type": "stdio", "command": "bunx", "args": ["@developerz.ai/ulsp@1.6.0", "serve", "--mcp"] }
+  }
+}

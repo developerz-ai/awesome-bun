@@ -1,0 +1,7 @@
+- { name: happy-dom, repo: capricorn86/happy-dom, npm: happy-dom, pick: true, what: "A browser DOM without a browser.", when: "you test components with `bun test`" }
+- { name: Playwright, repo: microsoft/playwright, npm: playwright, pick: true, what: "Drives real Chromium, Firefox and WebKit.", when: "the test must see what a user sees" }
+- { name: Testing Library, repo: testing-library/react-testing-library, npm: "@testing-library/react", add: ["@testing-library/dom", react, react-dom], pick: true, what: "Tests components the way people use them.", when: "you use React" }
+- { name: Faker, repo: faker-js/faker, npm: "@faker-js/faker", what: "Realistic fake names, addresses and text." }
+- { name: MSW, repo: mswjs/msw, npm: msw, version: "2", what: "Fakes HTTP at the network level.", note: "Use version 2: version 3.0.13 does not catch `fetch` on Bun 1.5, though it does on Node.js." }
+- { name: Poku, repo: wellwelwel/poku, npm: poku, what: "One small test runner for Bun, Node.js and Deno." }
+- { name: Testcontainers, repo: testcontainers/testcontainers-node, npm: testcontainers, what: "Starts a real database in Docker for each test run." }

@@ -1,0 +1,6 @@
+- { name: Bun Docs, url: "https://bun.com/docs", pick: true, what: "Clear and complete; start here." }
+- { name: Bun Guides, url: "https://bun.com/docs/guides", pick: true, what: "Short answers to \"how do I do X\"." }
+- { name: Bun 1.5, url: "https://bun.com/1.5", pick: true, what: "What is new, and what breaks when you upgrade." }
+- { name: Bun Discord, url: "https://bun.com/discord", what: "Ask the team and other users." }
+- { name: Bun for AI Agents, url: "https://bun.com/llms.txt", what: "All docs pages as one link list for your coding agent." }
+- { name: Node.js Compatibility, url: "https://bun.com/docs/runtime/nodejs-compat", what: "What works and what does not, module by module. Read it before you move an app." }

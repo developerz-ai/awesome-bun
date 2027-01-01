@@ -1,0 +1,6 @@
+- { name: setup-bun, repo: oven-sh/setup-bun, pick: true, what: "The official GitHub Action.", when: "your CI is GitHub Actions" }
+- { name: Coolify, repo: coollabsio/coolify, pick: true, what: "Your own Vercel on your own server; builds Bun apps from a Git push.", when: "you want a dashboard and low cost" }
+- { name: mise, repo: jdx/mise, pick: true, what: "Pins the Bun version per project, with your other tools.", when: "a repo needs more than Bun" }
+- { name: bun-node, repo: ImBIOS/bun-node, what: "Docker images with both Bun and Node.js." }
+- { name: Dokploy, repo: Dokploy/dokploy, what: "Deploys apps and databases to your own servers with Docker." }
+- { name: Railpack, repo: railwayapp/railpack, what: "Turns a repo into a container image without a Dockerfile." }

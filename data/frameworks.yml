@@ -1,0 +1,19 @@
+- { name: Hono, repo: honojs/hono, npm: hono, pick: true, group: Small and fast, what: "Router and middleware on web standards; the same code runs on Bun, Workers and Node.js.", when: "you want to keep the door open to other runtimes" }
+- { name: Elysia, repo: elysiajs/elysia, npm: elysia, pick: true, group: Small and fast, what: "Framework made for Bun first, with types that reach from the route to the client.", when: "you are on Bun to stay and want validation, types and OpenAPI from one schema" }
+- { name: TanStack Start, repo: TanStack/router, npm: "@tanstack/react-start", add: ["@tanstack/react-router", react, react-dom, vite], pick: true, group: Everything in the box, what: "Full-stack React with a fully typed router, server functions and streaming.", when: "your team writes React" }
+- { name: Ultimate, repo: developerz-ai/ultimate, npm: "@ultimat3/core", ours: true, pick: true, group: Everything in the box, what: "Rails' philosophy in TypeScript: jobs, realtime, auth, mail, storage and admin in the box, on Bun, Postgres and SolidJS. Young, first released in 2026.", when: "you want the decisions made for you, or an AI agent writes most of the code" }
+- { name: Akan.js, repo: akan-team/akanjs, npm: akanjs, what: "One TypeScript codebase for web, mobile and desktop apps with their server." }
+- { name: BareJS, repo: xarhang/bareJS, npm: barejs, what: "Small HTTP framework that compiles its routes ahead of time." }
+- { name: Brisa, repo: brisa-build/brisa, npm: brisa, what: "Web components and server components with very little client code." }
+- { name: Bunway, repo: JointOps/bunway, npm: bunway, what: "The Express API on top of `Bun.serve`, for moving an Express app step by step." }
+- { name: BurgerAPI, repo: Isfhan/burger-api, npm: burger-api, what: "File-based API routes with validation and OpenAPI docs." }
+- { name: Carno.js, repo: carnojs/carno.js, npm: "@carno.js/core", what: "Object-oriented framework with decorators and dependency injection." }
+- { name: Express, repo: expressjs/express, npm: express, what: "The classic; runs on Bun unchanged, which makes it the easiest way to try Bun on an old app." }
+- { name: Fastify, repo: fastify/fastify, npm: fastify, what: "Plugin-based server with schema validation; runs on Bun unchanged." }
+- { name: H3, repo: h3js/h3, npm: h3, what: "Tiny HTTP layer under Nitro and Nuxt, also good alone." }
+- { name: Milkio, repo: akirarika/milkio, npm: milkio, what: "Typed calls between frontend and backend without generated code." }
+- { name: Nifra, repo: nifrajs/nifra, npm: "@nifrajs/core", what: "Full-stack framework with a typed client and no code generation." }
+- { name: Nitro, repo: nitrojs/nitro, npm: nitro, what: "Server toolkit with a Bun preset and one build for many hosts." }
+- { name: PrinceJS, repo: MatthewTheCoder1218/princejs, npm: princejs, what: "Very small backend framework for Bun." }
+- { name: Routup, repo: routup/routup, npm: routup, what: "Small routing framework that does not depend on a runtime." }
+- { name: Stacks, repo: stacksjs/stacks, npm: stacks, what: "Laravel-inspired framework for apps, APIs and libraries." }

@@ -1,0 +1,4 @@
+- { name: Better-T-Stack, repo: AmanVarshney01/create-better-t-stack, pick: true, what: "Choose the parts and get a typed full-stack app that runs on Bun.", when: "you know what you want in your stack" }
+- { name: React Starter Kit, repo: kriasoft/react-starter-kit, pick: true, what: "SaaS base with Bun, tRPC, Postgres and Stripe for Cloudflare Workers.", when: "you start a paid product" }
+- { name: Extro, repo: turbostarter/extro, what: "Browser extensions with React and Bun." }
+- { name: T4 App, repo: timothymiller/t4-app, what: "One app for iOS, Android and the web." }

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Everything a fresh clone needs. Safe to run again.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+need=$(<.bun-version)
+command -v bun >/dev/null || { echo "Bun is missing. Install it: https://bun.com/docs/installation" >&2; exit 1; }
+[[ "$(bun --version)" == "$need" ]] || echo "note: this repo uses Bun $need, you have $(bun --version)"
+bun install --frozen-lockfile
+if [[ -z "${CI:-}" ]]; then
+  git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks
+  command -v docker >/dev/null || echo "note: no Docker. Only 'bun run probe' needs it."
+fi
+echo "Ready. Next: bin/check"

@@ -1,0 +1,11 @@
+- { name: oRPC, repo: middleapi/orpc, npm: "@orpc/server", add: [zod], pick: true, what: "Typed procedures that are also a real OpenAPI service.", when: "other teams or languages call your API too" }
+- { name: tRPC, repo: trpc/trpc, npm: "@trpc/server", pick: true, what: "Call server functions from the client with full types and no schema files.", when: "both sides are TypeScript in one repo" }
+- { name: GraphQL Yoga, repo: graphql-hive/graphql-yoga, npm: graphql-yoga, add: [graphql], pick: true, what: "GraphQL server that plugs straight into `Bun.serve`.", when: "your clients ask for very different shapes of data" }
+- { name: Better SSE, repo: MatthewWid/better-sse, npm: better-sse, what: "Server-sent events with sessions, channels and no dependencies." }
+- { name: Eden, repo: elysiajs/eden, npm: "@elysiajs/eden", add: [elysia], what: "Typed client for an Elysia server, without code generation." }
+- { name: Elysia OpenAPI, repo: elysiajs/elysia-openapi, npm: "@elysiajs/openapi", add: [elysia], what: "API docs page made from your Elysia routes." }
+- { name: HatTip, repo: hattipjs/hattip, npm: "@hattip/adapter-bun", what: "Write one request handler and run it on any JavaScript server." }
+- { name: Hitlimit, repo: JointOps/hitlimit-monorepo, npm: "@joint-ops/hitlimit-bun", what: "Rate limiting for Bun servers, in memory, SQLite or Redis." }
+- { name: Hono Zod OpenAPI, repo: honojs/middleware, npm: "@hono/zod-openapi", add: [hono, zod], what: "Validation and OpenAPI docs for Hono from one Zod schema." }
+- { name: MQTTKit, repo: keyp-dev/mqttkit, npm: "@mqttkit/core", what: "Elysia-style apps for MQTT, for devices and sensors." }
+- { name: Sigflint, repo: bompus/sigflint, npm: sigflint, what: "Signs requests to any AWS service without the AWS SDK." }

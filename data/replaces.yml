@@ -1,0 +1,48 @@
+# What people install, and what Bun already has. `since`: the first release that had it, tested on
+# 1.0.0, 1.1.0, 1.2.0, 1.3.0, 1.4.0 and 1.5.0 (lint, fmt and check: from Bun's release notes).
+# effort: drop = delete the package · swap = change a little code · maybe = read the note first
+# top: shown in the first table of the README. Each id has a test in test/builtins.test.ts.
+- { id: lint, top: true, need: Lint, packages: [eslint, oxlint, typescript-eslint, "@typescript-eslint/*", "@eslint/js"], bun: "bun lint", since: "1.5.0", docs: lint, effort: swap, note: "Reads your ESLint config. `bun lint --doctor` says which packages can go; some plugins still need ESLint." }
+- { id: fmt, top: true, need: Format, packages: [prettier, oxfmt, "prettier-plugin-svelte", "prettier-plugin-tailwindcss", "prettier-plugin-packagejson"], bun: "bun fmt", since: "1.4.4", docs: format, effort: drop, note: "Reads your Prettier config." }
+- { id: biome, need: Lint and format in one, packages: ["@biomejs/biome"], bun: "bun lint, bun fmt", since: "1.5.0", docs: lint, effort: maybe, note: "Bun reads ESLint, oxlint, Prettier and oxfmt settings. Move your Biome rules by hand." }
+- { id: check, top: true, need: Check types, packages: [], shown: ["tsc --noEmit"], bun: "bun check", since: "1.4.3", docs: runtime/check, effort: maybe, note: "Your editor still uses the `typescript` package." }
+- { id: test, top: true, need: Test, packages: [vitest, jest, ts-jest, babel-jest, "@types/jest", mocha, "@vitest/*"], bun: "bun test", since: "1.0.0", docs: test, effort: swap, note: "Runs files written for Vitest since 1.5. Vitest's browser mode is not in Bun." }
+- { id: run, top: true, need: Run TypeScript, packages: [tsx, ts-node, ts-node-dev, nodemon, "@swc-node/register", esbuild-register], bun: "bun --watch app.ts", since: "1.0.0", docs: runtime/watch-mode, effort: drop }
+- { id: dotenv, top: true, need: Load .env, packages: [dotenv, dotenv-cli, dotenv-expand], bun: "built in", since: "1.0.0", docs: runtime/environment-variables, effort: drop }
+- { id: compile, top: true, need: Ship one file, packages: [pkg, "@yao-pkg/pkg", nexe], bun: "bun compile", since: "1.5.0", docs: bundler, effort: swap, note: "Real machine code. The program does not read `.env` on its own." }
+- { id: postgres, top: true, need: Postgres, packages: [pg, postgres, "@types/pg"], bun: "Bun.sql", since: "1.2.0", docs: runtime/sql, effort: swap, note: "Check that your ORM has a `Bun.sql` driver; Drizzle has." }
+- { id: mysql, need: MySQL, packages: [mysql2, mysql, mariadb], bun: "Bun.SQL", since: "1.3.0", docs: runtime/sql, effort: swap, note: "Check that your ORM has a `Bun.SQL` driver." }
+- { id: sqlite, top: true, need: SQLite, packages: [better-sqlite3, sqlite3, sqlite, "@types/better-sqlite3"], bun: "bun:sqlite", since: "1.0.0", docs: runtime/sqlite, effort: swap }
+- { id: redis, top: true, need: Redis, packages: [ioredis, redis, "@types/ioredis"], bun: "Bun.redis", since: "1.3.0", docs: runtime/redis, effort: swap, note: "No Cluster or Sentinel. BullMQ and others bring their own client." }
+- { id: s3, top: true, need: S3 files, packages: ["@aws-sdk/client-s3", "@aws-sdk/s3-request-presigner", "@aws-sdk/lib-storage", minio], bun: "Bun.s3", since: "1.2.0", docs: runtime/s3, effort: swap, note: "Reads, writes, lists and presigns. Bucket settings still need the SDK." }
+- { id: password, top: true, need: Hash passwords, packages: [bcrypt, bcryptjs, argon2, "@node-rs/argon2", "@node-rs/bcrypt", "@types/bcrypt", "@types/bcryptjs"], bun: "Bun.password", since: "1.0.0", docs: runtime/hashing, effort: swap, note: "Checks your old bcrypt and argon2 hashes too." }
+- { id: shell, top: true, need: Shell commands, packages: [execa, zx, shelljs, cross-spawn], bun: "Bun.$", since: "1.1.0", docs: runtime/shell, effort: swap }
+- { id: websocket, need: WebSocket server, packages: [ws, "@types/ws"], bun: "Bun.serve", since: "1.0.0", docs: runtime/http/websockets, effort: swap, note: "`ws` also works on Bun without changes." }
+- { id: bundle, need: Bundle, packages: [esbuild, webpack, webpack-cli, parcel, ncc, "@vercel/ncc"], bun: "bun build", since: "1.0.0", docs: bundler, effort: maybe, note: "Keep Vite or webpack when a framework or plugin needs it." }
+- { id: dts, need: Type files for a library, packages: [rollup-plugin-dts, bun-plugin-dts, dts-bundle-generator, "@microsoft/api-extractor"], bun: "bun build --dts", since: "1.5.0", docs: bundler, effort: swap }
+- { id: parallel, need: Run scripts together, packages: [concurrently, npm-run-all, npm-run-all2], bun: "bun run --parallel", since: "1.4.0", docs: runtime, effort: drop }
+- { id: staged, need: Check staged files, packages: [lint-staged, pretty-quick], bun: "bun fmt --staged", since: "1.5.0", docs: format, effort: swap, note: "`bun lint --staged` too. Keep lint-staged for other commands." }
+- { id: patch, need: Patch a package, packages: [patch-package, postinstall-postinstall], bun: "bun patch", since: "1.2.0", docs: pm/cli/patch, effort: swap }
+- { id: cron, need: Cron, packages: [node-cron, cron, croner, node-schedule, "@types/node-cron"], bun: "Bun.cron", since: "1.4.0", docs: runtime/cron, effort: swap }
+- { id: image, need: Resize images, packages: [sharp, jimp], bun: "Bun.Image", since: "1.4.0", docs: runtime/image, effort: maybe, note: "No AVIF or HEIC on Linux." }
+- { id: webview, need: Headless browser, packages: [puppeteer, puppeteer-core], bun: "Bun.WebView", since: "1.4.0", docs: runtime/webview, effort: maybe, note: "Still experimental." }
+- { id: markdown, need: Markdown, packages: [marked, markdown-it, showdown, "@types/markdown-it"], bun: "Bun.markdown", since: "1.4.0", docs: runtime/markdown, effort: swap }
+- { id: yaml, need: YAML, packages: [js-yaml, yaml, "@types/js-yaml"], bun: "Bun.YAML", since: "1.3.0", docs: runtime/yaml, effort: swap, note: "Keep `yaml` when you edit a file and must keep its comments." }
+- { id: toml, need: TOML, packages: ["@iarna/toml", smol-toml, toml], bun: "Bun.TOML", since: "1.0.0", docs: runtime/toml, effort: swap, note: "Writing TOML came with 1.4." }
+- { id: json5, need: JSON5 and JSONC, packages: [json5, jsonc-parser, strip-json-comments, comment-json], bun: "Bun.JSON5, Bun.JSONC", since: "1.4.0", docs: runtime/json5, effort: swap }
+- { id: jsonl, need: JSON Lines, packages: [ndjson, split2, jsonlines], bun: "Bun.JSONL", since: "1.4.0", docs: runtime/jsonl, effort: swap }
+- { id: xml, need: XML, packages: [fast-xml-parser, xml2js, xml-js, "@types/xml2js"], bun: "Bun.XML", since: "1.4.0", docs: runtime/xml, effort: swap }
+- { id: archive, need: Tar and zip, packages: [tar, tar-stream, archiver, adm-zip, jszip, yauzl, yazl, extract-zip, unzipper], bun: "Bun.Archive", since: "1.4.0", docs: runtime/archive, effort: swap, note: "Zip came with 1.5." }
+- { id: diff, need: Compare text, packages: [diff, "@types/diff"], bun: "Bun.diff", since: "1.5.0", docs: runtime/diff, effort: swap, note: "Same result shape as the `diff` package." }
+- { id: glob, need: Find files, packages: [glob, fast-glob, globby, tinyglobby, "@types/glob"], bun: "Bun.Glob", since: "1.1.0", docs: runtime/glob, effort: swap }
+- { id: ansi, need: Terminal text, packages: [string-width, strip-ansi, wrap-ansi, slice-ansi, cli-truncate], bun: "Bun.stringWidth, Bun.stripANSI", since: "1.3.0", docs: runtime/utils, effort: swap }
+- { id: pty, need: Pseudo-terminal, packages: [node-pty, "@lydell/node-pty"], bun: "Bun.Terminal", since: "1.4.0", docs: runtime/child-process, effort: swap }
+- { id: uuid, need: UUIDs, packages: [uuid, "@types/uuid", uuidv7], bun: "crypto.randomUUID, Bun.randomUUIDv7", since: "1.2.0", docs: runtime/utils, effort: swap }
+- { id: fetch, need: HTTP requests, packages: [node-fetch, cross-fetch, isomorphic-fetch, "@types/node-fetch", form-data, abort-controller, whatwg-fetch], bun: "fetch", since: "1.0.0", docs: runtime/networking/fetch, effort: drop }
+- { id: cookies, need: Cookies, packages: [cookie, cookie-parser, "@types/cookie"], bun: "Bun.CookieMap", since: "1.3.0", docs: runtime/cookies, effort: swap }
+- { id: csrf, need: CSRF tokens, packages: [csurf, csrf, csrf-csrf], bun: "Bun.CSRF", since: "1.3.0", docs: runtime/csrf, effort: swap }
+- { id: secrets, need: System keychain, packages: [keytar], bun: "Bun.secrets", since: "1.3.0", docs: runtime/secrets, effort: swap }
+- { id: equals, need: Deep equality, packages: [fast-deep-equal, deep-equal, dequal, lodash.isequal], bun: "Bun.deepEquals", since: "1.0.0", docs: runtime/utils, effort: swap }
+- { id: escape, need: Escape HTML, packages: [escape-html, html-escaper, "@types/escape-html"], bun: "Bun.escapeHTML", since: "1.0.0", docs: runtime/utils, effort: swap }
+- { id: which, need: Find a program, packages: [which, command-exists, "@types/which"], bun: "Bun.which", since: "1.0.0", docs: runtime/utils, effort: swap }
+- { id: urlpattern, need: Match paths, packages: [path-to-regexp, url-pattern, urlpattern-polyfill], bun: "URLPattern", since: "1.4.0", docs: runtime/web-apis, effort: swap }

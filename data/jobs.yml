@@ -1,0 +1,6 @@
+- { name: BullMQ, repo: taskforcesh/bullmq, npm: bullmq, pick: true, what: "Queues on Redis with retries, priorities, rate limits and flows.", when: "you already run Redis" }
+- { name: bunqueue, repo: egeominotti/bunqueue, npm: bunqueue, pick: true, what: "Queue made for Bun that stores in SQLite, with cron and a dead-letter queue.", when: "you have one server and do not want to run Redis" }
+- { name: pg-boss, repo: timgit/pg-boss, npm: pg-boss, pick: true, what: "Queue inside Postgres, so a job and your data commit together.", when: "Postgres is your only database" }
+- { name: Graphile Worker, repo: graphile/worker, npm: graphile-worker, what: "Postgres jobs with very low delay, also started from SQL triggers." }
+- { name: Inngest, repo: inngest/inngest-js, npm: inngest, what: "Workflows in steps that survive a crash; hosted or on your own server." }
+- { name: Trigger.dev, repo: triggerdotdev/trigger.dev, npm: "@trigger.dev/sdk", what: "Long-running background tasks with a dashboard." }

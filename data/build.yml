@@ -1,0 +1,13 @@
+- { name: Turborepo, repo: vercel/turborepo, npm: turbo, pick: true, what: "Runs only the tasks whose inputs changed, with a cache you can share.", when: "you have a few packages and want a quick win" }
+- { name: tsdown, repo: rolldown/tsdown, npm: tsdown, pick: true, what: "Builds a library for npm with types, ESM and CommonJS.", when: "you publish packages and `bun build --library` is not enough" }
+- { name: Changesets, repo: changesets/changesets, npm: "@changesets/cli", pick: true, what: "Versions and changelogs for many packages.", when: "you release several packages from one repo" }
+- { name: bumpp, repo: made-in-common/bumpp, npm: bumpp, what: "Asks for the next version, then commits, tags and pushes." }
+- { name: bun-plugin-solid, repo: dsnchz/bun-plugin-solid, npm: "@dschz/bun-plugin-solid", add: [solid-js], what: "Compiles SolidJS in Bun's bundler and runtime." }
+- { name: bun-plugin-tailwind, repo: tailwindlabs/tailwindcss, npm: bun-plugin-tailwind, add: [tailwindcss], what: "Tailwind CSS in Bun's bundler and dev server." }
+- { name: bunup, repo: bunup/bunup, npm: bunup, what: "Library builds on top of Bun's own bundler." }
+- { name: Knip, repo: webpro-nl/knip, npm: knip, add: [typescript, "@types/node"], what: "Finds files, exports and packages nobody uses." }
+- { name: Lefthook, repo: evilmartians/lefthook, npm: lefthook, what: "Git hooks that run in parallel, set in one file." }
+- { name: moon, repo: titon/moon, npm: "@moonrepo/cli", what: "Monorepo build system that also pins the tools each project uses." }
+- { name: ni, repo: made-in-common/ni, npm: "@antfu/ni", what: "One command that calls the right package manager in every repo." }
+- { name: publint, repo: publint/publint, npm: publint, what: "Checks that a package will work for others before you publish it." }
+- { name: Syncpack, repo: JamieMason/syncpack, npm: syncpack, what: "Keeps one version of each dependency across a monorepo." }

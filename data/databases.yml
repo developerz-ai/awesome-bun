@@ -1,0 +1,10 @@
+- { name: Drizzle, repo: drizzle-team/drizzle-orm, npm: drizzle-orm, pick: true, what: "Typed SQL with drivers for `bun:sqlite` and `Bun.sql`.", when: "you like SQL and want types on top" }
+- { name: Kysely, repo: kysely-org/kysely, npm: kysely, pick: true, what: "Typed query builder and nothing more.", when: "you want to write the query yourself and keep the layer thin" }
+- { name: Prisma, repo: prisma/orm, npm: "@prisma/client", add: [prisma], pick: true, what: "Schema file, migrations, a typed client and a data browser.", when: "a team needs one clear schema and ready tools around it" }
+- { name: AxioDB, repo: nexoral/AxioDB, npm: axiodb, what: "Embedded document database that lives in your process." }
+- { name: Bundis, repo: Munsunty/bundis, npm: bundis, what: "Redis-compatible server that stores in SQLite, for tests and small apps." }
+- { name: MikroORM, repo: mikro-orm/mikro-orm, npm: "@mikro-orm/core", what: "Data-mapper ORM with a unit of work, for rich domain models." }
+- { name: Mongoose, repo: Automattic/mongoose, npm: mongoose, what: "Schemas and models for MongoDB." }
+- { name: Orama, repo: oramasearch/orama, npm: "@orama/orama", what: "Full-text and vector search inside your app, no server needed." }
+- { name: PGlite, repo: electric-sql/pglite, npm: "@electric-sql/pglite", what: "Real Postgres in your process; great for tests." }
+- { name: ZenStack, repo: zenstackhq/zenstack, npm: "@zenstackhq/orm", what: "Typed data layer with access rules written next to the schema." }

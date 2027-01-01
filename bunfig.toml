@@ -1,0 +1,6 @@
+[install]
+# A release must be a week old before we take it.
+minimumReleaseAge = 604800
+
+[test]
+root = "./test"

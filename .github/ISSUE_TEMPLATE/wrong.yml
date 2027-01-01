@@ -1,0 +1,10 @@
+name: Something is wrong
+description: A false claim, a broken package, or a problem with the command
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What is wrong?, description: "For a claim about Bun, a link or a few lines of code that show it help most." }
+    validations: { required: true }
+  - type: input
+    id: bun
+    attributes: { label: Bun version, placeholder: "bun --version" }

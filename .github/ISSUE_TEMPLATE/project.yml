@@ -1,0 +1,16 @@
+name: Suggest a project
+description: Something good is missing from the list
+body:
+  - type: input
+    id: link
+    attributes: { label: Link, placeholder: "https://github.com/owner/name" }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: What does it do, and when would you pick it? }
+    validations: { required: true }
+  - type: checkboxes
+    id: mine
+    attributes:
+      label: Yours?
+      options: [{ label: I work on this project }]

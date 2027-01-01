@@ -1,0 +1,5 @@
+{
+  "permissions": {
+    "allow": ["Bash(bin/*)", "Bash(bun run *)", "Bash(bun scripts/*)", "Bash(bun src/cli.ts *)", "Bash(bun test *)"]
+  }
+}

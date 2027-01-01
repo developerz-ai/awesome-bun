@@ -1,0 +1,4 @@
+- { name: Pino, repo: pinojs/pino, npm: pino, pick: true, what: "Fast JSON logs.", when: "a log service reads them" }
+- { name: LogTape, repo: dahlia/logtape, npm: "@logtape/logtape", pick: true, what: "Logging with no dependencies that is also safe inside a library.", when: "you write a library, or run on several runtimes" }
+- { name: Sentry, repo: getsentry/sentry-javascript, npm: "@sentry/bun", pick: true, what: "Errors and traces, with an SDK made for Bun.", when: "you want to hear about a crash before your users tell you" }
+- { name: OpenTelemetry, repo: open-telemetry/opentelemetry-js, npm: "@opentelemetry/sdk-node", what: "Traces and metrics in the open standard; works since Bun 1.4." }

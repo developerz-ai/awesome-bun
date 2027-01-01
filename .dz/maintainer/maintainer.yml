@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://developerz.ai/schemas/maintainer.v1.json
+# What the developerz.ai maintainer may do here. Words: https://developerz.ai/docs/maintainer-yml
+version: 1
+
+tone:
+  voice: friendly
+  language: en
+
+triage:
+  ask_for_repro: true
+  required_fields: [steps, expected, actual, version]
+  qualify_into: [bug, feature, dupe, question, docs]
+  close_unanswered_repro_after_days: 30
+  stale_after_days: 60
+  stale_action: comment_then_close
+  non_goals:
+    - "An entry that does not run on the newest Bun, has no README or licence, or had no commit for a year"
+    - "General tools with no reason to be on a list about Bun; blockchain tokens; paid placement"
+    - "Editing README.md, STATUS.md or llms.txt by hand: they are made from data/"
+    - "More than 5 projects of our own, or one of them first in a section"
+    - "A runtime dependency in the command"
+    - "Outside contributors' changes to CI or release automation (.github/): members maintain it"
+
+handoff:
+  mode: fleet
+  ask_reporter_first: false
+
+pr:
+  required_checks: [check]
+  auto_merge: true
+  # An outside pull request waits for a person: what gets in is a matter of taste, and taste is why people come.
+  auto_merge_scope: own_and_dependency_bots
+  require_review: true
+  close_awaiting_author_after_days: 30
+
+review:
+  force: true
+
+release:
+  manager: none
+  channels: []
+
+escalate:
+  ask_before_acting: []
+
+schedules:
+  - name: weekly-look
+    days: [mon]
+    hours_utc: [9]
+    brief_file: .dz/schedules/weekly-look.md
+  - name: new-in-bun
+    days: [wed]
+    weeks_of_month: [1, 3]
+    hours_utc: [8]
+    brief_file: .dz/schedules/new-in-bun.md

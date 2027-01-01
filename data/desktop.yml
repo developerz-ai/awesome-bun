@@ -1,0 +1,5 @@
+- { name: Electrobun, repo: blackboardsh/electrobun, npm: electrobun, pick: true, what: "Small, fast desktop apps in TypeScript, with Bun as the default runtime.", when: "Electron is too heavy for you" }
+- { name: bun-ffmpeg, repo: KenjiGinjo/bun-ffmpeg, npm: bun-ffmpeg, what: "Converts and streams audio through FFmpeg." }
+- { name: Sharp, repo: lovell/sharp, npm: sharp, what: "Image processing for what `Bun.Image` does not cover, such as AVIF on Linux." }
+- { name: Tarve, repo: omarcosr/tarve, npm: "@tarve/core", what: "Native windows from TSX, without a web view." }
+- { name: wgpu-bun, repo: argon-chat/wgpu, npm: wgpu-bun, what: "WebGPU on the server or desktop through `bun:ffi`." }
